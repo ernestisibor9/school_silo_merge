@@ -511,6 +511,8 @@ Route::group([
     Route::get('lesson-plans/termly/{schid}/{ssn}/{trm}/{sbj}', [ApiController::class, 'getLessonPlansByTerm']);
     Route::get('lesson-plans/{schid}/{ssn}/{trm}/{clsm}/{sbj}', [ApiController::class, 'getLessonPlanBySubj']);
 
+    Route::get('getLessonPlanOption2/{schid}/{ssn}/{trm}/{clsm}', [ApiController::class, 'getLessonPlanOption2']);
+
 
     Route::get('getLessonPlanOption/{schid}/{ssn}/{trm}/{clsm}', [ApiController::class, 'getLessonPlanOption']);
     Route::get('getSingleLessonPlanOption/{schid}/{ssn}/{trm}/{clsm}/{sbj}/{id}', [ApiController::class, 'getSingleLessonPlanOption']);
