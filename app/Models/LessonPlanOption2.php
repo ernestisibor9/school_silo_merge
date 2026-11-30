@@ -9,8 +9,6 @@ class LessonPlanOption2 extends Model
 {
     use HasFactory;
 
-    protected $table = 'lesson_plan_options2';
-
     protected $fillable = [
         'schid',
         'clsm',
