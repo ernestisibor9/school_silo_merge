@@ -39252,6 +39252,403 @@
                 ]
             }
         },
+        "/api/getSingleLessonPlanOption2/{schid}/{ssn}/{trm}/{clsm}/{sbj}/{id}": {
+            "get": {
+                "tags": [
+                    "Api"
+                ],
+                "summary": "Get a single lesson plan (Option 2) by school ID, session, term, class, subject, and plan ID",
+                "description": "Retrieves a single lesson plan from lesson_plan_option2s using the supplied parameters. Also returns the class name from the cls table.",
+                "operationId": "682c64e342219df908a64847639aac50",
+                "parameters": [
+                    {
+                        "name": "schid",
+                        "in": "path",
+                        "description": "School ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "3599"
+                    },
+                    {
+                        "name": "ssn",
+                        "in": "path",
+                        "description": "Academic session",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2026"
+                    },
+                    {
+                        "name": "trm",
+                        "in": "path",
+                        "description": "Term ID (1, 2, or 3)",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "3"
+                    },
+                    {
+                        "name": "clsm",
+                        "in": "path",
+                        "description": "Class ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "9"
+                    },
+                    {
+                        "name": "sbj",
+                        "in": "path",
+                        "description": "Subject name",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "PRE-VOCATIONAL STUDIES"
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Lesson plan ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 1
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lesson plan retrieved successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Success"
+                                        },
+                                        "pld": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "schid": {
+                                                    "type": "integer",
+                                                    "example": 3599
+                                                },
+                                                "clsm": {
+                                                    "type": "integer",
+                                                    "example": 9
+                                                },
+                                                "clsm_name": {
+                                                    "type": "string",
+                                                    "example": "Primary 3",
+                                                    "nullable": true
+                                                },
+                                                "ssn": {
+                                                    "type": "integer",
+                                                    "example": 2026
+                                                },
+                                                "trm": {
+                                                    "type": "integer",
+                                                    "example": 3
+                                                },
+                                                "sbj": {
+                                                    "type": "string",
+                                                    "example": "PRE-VOCATIONAL STUDIES"
+                                                },
+                                                "theme": {
+                                                    "type": "string",
+                                                    "example": "Creative Arts",
+                                                    "nullable": true
+                                                },
+                                                "date": {
+                                                    "type": "string",
+                                                    "format": "date",
+                                                    "example": "2026-11-30"
+                                                },
+                                                "time": {
+                                                    "type": "string",
+                                                    "example": "11:05:00"
+                                                },
+                                                "duration": {
+                                                    "type": "string",
+                                                    "example": "35 minutes"
+                                                },
+                                                "topic": {
+                                                    "type": "string",
+                                                    "example": "Introduction to Tie and Dye"
+                                                },
+                                                "sub_topic": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Meaning of tie and dye",
+                                                        "Materials used for tie and dye"
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "learning_objectives": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Define tie and dye",
+                                                        "Identify materials used for tie and dye"
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "reference_materials": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Primary School Creative Arts Textbook",
+                                                        "Online materials"
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "pre_requisite_knowledge": {
+                                                    "type": "string",
+                                                    "example": "Pupils have previously learned about colours and designs.",
+                                                    "nullable": true
+                                                },
+                                                "instructional_materials": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Water",
+                                                        "Dye",
+                                                        "Bucket",
+                                                        "Cloth"
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "introduction_teacher_activities": {
+                                                    "type": "string",
+                                                    "example": "Teacher introduces the topic by asking pupils questions.",
+                                                    "nullable": true
+                                                },
+                                                "introduction_student_activities": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Pupils respond to the teacher's questions."
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "introduction_learning_points": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Introduction to tie and dye"
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "step1_teacher_activities": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Teacher explains the meaning of tie and dye."
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "step1_student_activities": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Pupils listen and explain tie and dye."
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "step1_learning_points": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Meaning of tie and dye"
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "step2_teacher_activities": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Teacher displays materials used for tie and dye."
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "step2_student_activities": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Pupils identify the displayed materials."
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "step2_learning_points": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Materials used for tie and dye"
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "step3_teacher_activities": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Teacher demonstrates how tie and dye is done."
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "step3_student_activities": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Pupils observe the demonstration."
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "step3_learning_points": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Practical application of tie and dye"
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "evaluation": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Define tie and dye.",
+                                                        "Mention five materials used for tie and dye."
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "conclusion": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Teacher concludes the lesson by revising the important points."
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "summary": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Teacher summarizes the meaning and materials used for tie and dye."
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "assignment": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "example": [
+                                                        "Bring one material used for tie and dye."
+                                                    ],
+                                                    "nullable": true
+                                                },
+                                                "created_at": {
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": "2026-11-30T16:03:01.000000Z",
+                                                    "nullable": true
+                                                },
+                                                "updated_at": {
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": "2026-11-30T16:03:01.000000Z",
+                                                    "nullable": true
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Lesson plan not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lesson plan not found"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/billing/school-bills/{schid}": {
             "get": {
                 "tags": [

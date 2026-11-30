@@ -59139,4 +59139,348 @@ public function getLessonPlanOption2($schid, $ssn, $trm, $clsm)
 }
 
 
+
+
+
+/**
+ * @OA\Get(
+ *     path="/api/getSingleLessonPlanOption2/{schid}/{ssn}/{trm}/{clsm}/{sbj}/{id}",
+ *     summary="Get a single lesson plan (Option 2) by school ID, session, term, class, subject, and plan ID",
+ *     description="Retrieves a single lesson plan from lesson_plan_option2s using the supplied parameters. Also returns the class name from the cls table.",
+ *     tags={"Api"},
+ *     security={{"bearerAuth": {}}},
+ *
+ *     @OA\Parameter(
+ *         name="schid",
+ *         in="path",
+ *         required=true,
+ *         description="School ID",
+ *         @OA\Schema(type="string"),
+ *         example="3599"
+ *     ),
+ *     @OA\Parameter(
+ *         name="ssn",
+ *         in="path",
+ *         required=true,
+ *         description="Academic session",
+ *         @OA\Schema(type="string"),
+ *         example="2026"
+ *     ),
+ *     @OA\Parameter(
+ *         name="trm",
+ *         in="path",
+ *         required=true,
+ *         description="Term ID (1, 2, or 3)",
+ *         @OA\Schema(type="string"),
+ *         example="3"
+ *     ),
+ *     @OA\Parameter(
+ *         name="clsm",
+ *         in="path",
+ *         required=true,
+ *         description="Class ID",
+ *         @OA\Schema(type="string"),
+ *         example="9"
+ *     ),
+ *     @OA\Parameter(
+ *         name="sbj",
+ *         in="path",
+ *         required=true,
+ *         description="Subject name",
+ *         @OA\Schema(type="string"),
+ *         example="PRE-VOCATIONAL STUDIES"
+ *     ),
+ *     @OA\Parameter(
+ *         name="id",
+ *         in="path",
+ *         required=true,
+ *         description="Lesson plan ID",
+ *         @OA\Schema(type="integer"),
+ *         example=1
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="Lesson plan retrieved successfully",
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(
+ *                 property="status",
+ *                 type="boolean",
+ *                 example=true
+ *             ),
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="Success"
+ *             ),
+ *             @OA\Property(
+ *                 property="pld",
+ *                 type="object",
+ *                 @OA\Property(property="id", type="integer", example=1),
+ *                 @OA\Property(property="schid", type="integer", example=3599),
+ *                 @OA\Property(property="clsm", type="integer", example=9),
+ *                 @OA\Property(property="clsm_name", type="string", nullable=true, example="Primary 3"),
+ *                 @OA\Property(property="ssn", type="integer", example=2026),
+ *                 @OA\Property(property="trm", type="integer", example=3),
+ *                 @OA\Property(property="sbj", type="string", example="PRE-VOCATIONAL STUDIES"),
+ *                 @OA\Property(property="theme", type="string", nullable=true, example="Creative Arts"),
+ *                 @OA\Property(property="date", type="string", format="date", example="2026-11-30"),
+ *                 @OA\Property(property="time", type="string", example="11:05:00"),
+ *                 @OA\Property(property="duration", type="string", example="35 minutes"),
+ *                 @OA\Property(property="topic", type="string", example="Introduction to Tie and Dye"),
+ *
+ *                 @OA\Property(
+ *                     property="sub_topic",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Meaning of tie and dye", "Materials used for tie and dye"}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="learning_objectives",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Define tie and dye", "Identify materials used for tie and dye"}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="reference_materials",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Primary School Creative Arts Textbook", "Online materials"}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="pre_requisite_knowledge",
+ *                     type="string",
+ *                     nullable=true,
+ *                     example="Pupils have previously learned about colours and designs."
+ *                 ),
+ *                 @OA\Property(
+ *                     property="instructional_materials",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Water", "Dye", "Bucket", "Cloth"}
+ *                 ),
+ *
+ *                 @OA\Property(
+ *                     property="introduction_teacher_activities",
+ *                     type="string",
+ *                     nullable=true,
+ *                     example="Teacher introduces the topic by asking pupils questions."
+ *                 ),
+ *                 @OA\Property(
+ *                     property="introduction_student_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Pupils respond to the teacher's questions."}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="introduction_learning_points",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Introduction to tie and dye"}
+ *                 ),
+ *
+ *                 @OA\Property(
+ *                     property="step1_teacher_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Teacher explains the meaning of tie and dye."}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="step1_student_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Pupils listen and explain tie and dye."}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="step1_learning_points",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Meaning of tie and dye"}
+ *                 ),
+ *
+ *                 @OA\Property(
+ *                     property="step2_teacher_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Teacher displays materials used for tie and dye."}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="step2_student_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Pupils identify the displayed materials."}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="step2_learning_points",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Materials used for tie and dye"}
+ *                 ),
+ *
+ *                 @OA\Property(
+ *                     property="step3_teacher_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Teacher demonstrates how tie and dye is done."}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="step3_student_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Pupils observe the demonstration."}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="step3_learning_points",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Practical application of tie and dye"}
+ *                 ),
+ *
+ *                 @OA\Property(
+ *                     property="evaluation",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Define tie and dye.", "Mention five materials used for tie and dye."}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="conclusion",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Teacher concludes the lesson by revising the important points."}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="summary",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Teacher summarizes the meaning and materials used for tie and dye."}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="assignment",
+ *                     type="array",
+ *                     nullable=true,
+ *                     @OA\Items(type="string"),
+ *                     example={"Bring one material used for tie and dye."}
+ *                 ),
+ *                 @OA\Property(
+ *                     property="created_at",
+ *                     type="string",
+ *                     format="date-time",
+ *                     nullable=true,
+ *                     example="2026-11-30T16:03:01.000000Z"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="updated_at",
+ *                     type="string",
+ *                     format="date-time",
+ *                     nullable=true,
+ *                     example="2026-11-30T16:03:01.000000Z"
+ *                 )
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=404,
+ *         description="Lesson plan not found",
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(property="status", type="boolean", example=false),
+ *             @OA\Property(property="message", type="string", example="Lesson plan not found")
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=401,
+ *         description="Unauthenticated"
+ *     )
+ * )
+ */
+
+public function getSingleLessonPlanOption2(
+    $schid,
+    $ssn,
+    $trm,
+    $clsm,
+    $sbj,
+    $id
+) {
+    /*
+    |--------------------------------------------------------------------------
+    | GET SINGLE LESSON PLAN OPTION 2
+    |--------------------------------------------------------------------------
+    */
+
+    $lessonPlan = LessonPlanOption2::query()
+        ->leftJoin(
+            'cls',
+            'lesson_plan_option2s.clsm',
+            '=',
+            'cls.id'
+        )
+        ->where('lesson_plan_option2s.schid', $schid)
+        ->where('lesson_plan_option2s.clsm', $clsm)
+        ->where('lesson_plan_option2s.ssn', $ssn)
+        ->where('lesson_plan_option2s.trm', $trm)
+        ->where('lesson_plan_option2s.sbj', $sbj)
+        ->where('lesson_plan_option2s.id', $id)
+
+        /*
+        |--------------------------------------------------------------------------
+        | SELECT LESSON PLAN FIELDS
+        |--------------------------------------------------------------------------
+        */
+
+        ->select(
+            'lesson_plan_option2s.*',
+            'cls.name as clsm_name'
+        )
+        ->first();
+
+    /*
+    |--------------------------------------------------------------------------
+    | LESSON PLAN NOT FOUND
+    |--------------------------------------------------------------------------
+    */
+
+    if (!$lessonPlan) {
+        return response()->json([
+            'status' => false,
+            'message' => 'Lesson plan not found',
+        ], 404);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | RESPONSE
+    |--------------------------------------------------------------------------
+    */
+
+    return response()->json([
+        'status' => true,
+        'message' => 'Success',
+        'pld' => $lessonPlan,
+    ], 200);
+}
+
+
+
 }
