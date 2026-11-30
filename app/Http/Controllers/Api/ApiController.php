@@ -31,6 +31,7 @@ use App\Models\in_expenditure;
 use App\Models\lesson_note;
 use App\Models\lesson_plan;
 use App\Models\LessonPlanOption;
+use App\Models\LessonPlanOption2;
 use App\Models\LgaAdmin;
 use App\Models\Message;
 use App\Models\MessageConversation;
@@ -106,6 +107,7 @@ use App\Models\TechnologyFee;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Validator;
 use Tymon\JWTAuth\Facades\JWTAuth;
+
 
 /**
  * @OA\Info(
@@ -57975,5 +57977,870 @@ public function getVisitorRequests(Request $request)
         ], 500);
     }
 }
+
+
+
+
+/**
+ * @OA\Post(
+ *     path="/api/setLessonPlanOption2",
+ *     summary="Create or update a lesson plan (Option 2)",
+ *     description="Creates or updates a lesson plan using the new lesson plan format. Array fields accept JSON arrays, JSON array strings, or single strings.",
+ *     operationId="setLessonPlanOption2",
+ *     tags={"Api"},
+ *     security={{"bearerAuth":{}}},
+ *
+ *     @OA\RequestBody(
+ *         required=true,
+ *         @OA\JsonContent(
+ *             type="object",
+ *             required={
+ *                 "schid",
+ *                 "clsm",
+ *                 "ssn",
+ *                 "trm",
+ *                 "sbj",
+ *                 "date",
+ *                 "topic",
+ *                 "learning_objectives"
+ *             },
+ *
+ *             @OA\Property(property="schid", type="string", example="3599"),
+ *             @OA\Property(property="clsm", type="string", example="9"),
+ *             @OA\Property(property="ssn", type="string", example="2026"),
+ *             @OA\Property(property="trm", type="string", example="3"),
+ *             @OA\Property(property="sbj", type="string", example="PRE-VOCATIONAL STUDIES"),
+ *             @OA\Property(property="theme", type="string", nullable=true, example="Creative Arts"),
+ *
+ *             @OA\Property(property="date", type="string", format="date", example="2026-11-30"),
+ *             @OA\Property(
+ *                 property="time",
+ *                 type="string",
+ *                 nullable=true,
+ *                 example="11:05",
+ *                 description="Lesson time in H:i format."
+ *             ),
+ *             @OA\Property(property="duration", type="string", nullable=true, example="35 minutes"),
+ *             @OA\Property(property="topic", type="string", example="Introduction to Tie and Dye"),
+ *
+ *             @OA\Property(
+ *                 property="sub_topic",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Sub-topics covered during the lesson.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Meaning of tie and dye", "Materials used for tie and dye"}
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="learning_objectives",
+ *                 type="array",
+ *                 description="Learning objectives of the lesson. At least one objective is required.",
+ *                 @OA\Items(type="string"),
+ *                 example={
+ *                     "Define tie and dye",
+ *                     "Identify materials used for tie and dye",
+ *                     "Explain the uses of tie and dye"
+ *                 }
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="reference_materials",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Reference materials used for the lesson.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Primary School Creative Arts Textbook", "Online materials"}
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="pre_requisite_knowledge",
+ *                 type="string",
+ *                 nullable=true,
+ *                 example="Pupils have previously learned about colours and different materials."
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="instructional_materials",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Instructional materials or teaching aids.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Water", "Dye", "Bucket", "Cloth"}
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="introduction_teacher_activities",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Activities performed by the teacher during the introduction.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Teacher introduces the topic by asking pupils questions about colours."}
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="introduction_student_activities",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Activities performed by pupils during the introduction.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Pupils respond to the teacher's questions."}
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="introduction_learning_points",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Learning points covered during the introduction.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Introduction to tie and dye"}
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="step1_teacher_activities",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Teacher's activities during Step I.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Teacher explains the meaning of tie and dye."}
+ *             ),
+ *             @OA\Property(
+ *                 property="step1_student_activities",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Pupils' activities during Step I.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Pupils listen and explain tie and dye."}
+ *             ),
+ *             @OA\Property(
+ *                 property="step1_learning_points",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Learning points covered during Step I.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Meaning of tie and dye"}
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="step2_teacher_activities",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Teacher's activities during Step II.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Teacher displays materials used for tie and dye."}
+ *             ),
+ *             @OA\Property(
+ *                 property="step2_student_activities",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Pupils' activities during Step II.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Pupils identify the displayed materials."}
+ *             ),
+ *             @OA\Property(
+ *                 property="step2_learning_points",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Learning points covered during Step II.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Materials used for tie and dye"}
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="step3_teacher_activities",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Teacher's activities during Step III.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Teacher demonstrates how tie and dye is done."}
+ *             ),
+ *             @OA\Property(
+ *                 property="step3_student_activities",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Pupils' activities during Step III.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Pupils observe the demonstration."}
+ *             ),
+ *             @OA\Property(
+ *                 property="step3_learning_points",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Learning points covered during Step III.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Practical application of tie and dye"}
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="evaluation",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Questions or activities used to evaluate pupils' understanding.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Define tie and dye.", "Mention five materials used for tie and dye."}
+ *             ),
+ *             @OA\Property(
+ *                 property="conclusion",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Conclusion of the lesson.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Teacher concludes the lesson by revising the important points."}
+ *             ),
+ *             @OA\Property(
+ *                 property="summary",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Summary of the lesson.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Teacher summarizes the meaning and materials used for tie and dye."}
+ *             ),
+ *             @OA\Property(
+ *                 property="assignment",
+ *                 type="array",
+ *                 nullable=true,
+ *                 description="Assignment given to pupils.",
+ *                 @OA\Items(type="string"),
+ *                 example={"Bring one material used for tie and dye."}
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="Lesson plan saved successfully",
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(property="status", type="boolean", example=true),
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="Lesson plan saved successfully"
+ *             ),
+ *             @OA\Property(
+ *                 property="pld",
+ *                 type="object",
+ *                 description="The saved lesson plan record.",
+ *                 properties={
+ *                     @OA\Property(property="id", type="integer", example=1),
+ *                     @OA\Property(property="schid", type="string", example="3599"),
+ *                     @OA\Property(property="clsm", type="string", example="9"),
+ *                     @OA\Property(property="ssn", type="string", example="2026"),
+ *                     @OA\Property(property="trm", type="string", example="3"),
+ *                     @OA\Property(property="sbj", type="string", example="PRE-VOCATIONAL STUDIES"),
+ *                     @OA\Property(property="theme", type="string", nullable=true, example="Creative Arts"),
+ *                     @OA\Property(property="date", type="string", format="date", example="2026-11-30"),
+ *                     @OA\Property(property="time", type="string", nullable=true, example="11:05:00"),
+ *                     @OA\Property(property="duration", type="string", example="35 minutes"),
+ *                     @OA\Property(property="topic", type="string", example="Introduction to Tie and Dye"),
+ *                     @OA\Property(property="sub_topic", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="learning_objectives", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="reference_materials", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="pre_requisite_knowledge", type="string", nullable=true),
+ *                     @OA\Property(property="instructional_materials", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="introduction_teacher_activities", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="introduction_student_activities", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="introduction_learning_points", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="step1_teacher_activities", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="step1_student_activities", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="step1_learning_points", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="step2_teacher_activities", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="step2_student_activities", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="step2_learning_points", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="step3_teacher_activities", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="step3_student_activities", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="step3_learning_points", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="evaluation", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="conclusion", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="summary", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="assignment", type="array", @OA\Items(type="string")),
+ *                     @OA\Property(property="clsm_name", type="string", nullable=true, example="Primary 5"),
+ *                     @OA\Property(property="created_at", type="string", format="date-time", example="2026-11-30T11:05:00.000000Z"),
+ *                     @OA\Property(property="updated_at", type="string", format="date-time", example="2026-11-30T11:05:00.000000Z")
+ *                 }
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=401,
+ *         description="Unauthenticated",
+ *         @OA\JsonContent(
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="Unauthenticated."
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=422,
+ *         description="Validation error",
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="The given data was invalid."
+ *             ),
+ *             @OA\Property(
+ *                 property="errors",
+ *                 type="object"
+ *             )
+ *         )
+ *     )
+ * )
+ */
+
+public function setLessonPlanOption2(Request $request)
+{
+    /*
+    |--------------------------------------------------------------------------
+    | ARRAY FIELDS
+    |--------------------------------------------------------------------------
+    */
+
+    $arrayFields = [
+        'sub_topic',
+        'learning_objectives',
+        'reference_materials',
+        'instructional_materials',
+
+        'introduction_teacher_activities',
+        'introduction_student_activities',
+        'introduction_learning_points',
+
+        'step1_teacher_activities',
+        'step1_student_activities',
+        'step1_learning_points',
+
+        'step2_teacher_activities',
+        'step2_student_activities',
+        'step2_learning_points',
+
+        'step3_teacher_activities',
+        'step3_student_activities',
+        'step3_learning_points',
+
+        'evaluation',
+        'conclusion',
+        'summary',
+        'assignment',
+    ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | NORMALIZE ARRAY FIELDS
+    |--------------------------------------------------------------------------
+    */
+
+    foreach ($arrayFields as $field) {
+
+        if (! $request->has($field)) {
+            continue;
+        }
+
+        $value = $request->input($field);
+
+        // Already an array
+        if (is_array($value)) {
+            continue;
+        }
+
+        // String value
+        if (is_string($value)) {
+
+            $value = trim($value);
+
+            // Empty string becomes empty array
+            if ($value === '') {
+
+                $request->merge([
+                    $field => [],
+                ]);
+
+                continue;
+            }
+
+            // Try JSON array
+            $jsonCandidate = str_replace("'", '"', $value);
+
+            $decoded = json_decode($jsonCandidate, true);
+
+            if (
+                json_last_error() === JSON_ERROR_NONE &&
+                is_array($decoded)
+            ) {
+
+                $request->merge([
+                    $field => $decoded,
+                ]);
+
+                continue;
+            }
+
+            // Single string becomes one-element array
+            $request->merge([
+                $field => [$value],
+            ]);
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | VALIDATION
+    |--------------------------------------------------------------------------
+    */
+
+    $request->validate([
+
+        /*
+        |--------------------------------------------------------------------------
+        | BASIC INFORMATION
+        |--------------------------------------------------------------------------
+        */
+
+        'schid' => [
+            'required',
+            'string',
+            'max:255',
+        ],
+
+        'clsm' => [
+            'required',
+            'string',
+            'max:255',
+        ],
+
+        'ssn' => [
+            'required',
+            'string',
+            'max:255',
+        ],
+
+        'trm' => [
+            'required',
+            'string',
+            'max:255',
+        ],
+
+        'sbj' => [
+            'required',
+            'string',
+            'max:255',
+        ],
+
+        'theme' => [
+            'nullable',
+            'string',
+            'max:255',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | LESSON INFORMATION
+        |--------------------------------------------------------------------------
+        */
+
+        'date' => [
+            'required',
+            'date',
+        ],
+
+        'time' => [
+            'nullable',
+            'date_format:H:i',
+        ],
+
+        'duration' => [
+            'nullable',
+            'string',
+            'max:255',
+        ],
+
+        'topic' => [
+            'required',
+            'string',
+            'max:255',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | SUB TOPIC
+        |--------------------------------------------------------------------------
+        */
+
+        'sub_topic' => [
+            'nullable',
+            'array',
+        ],
+
+        'sub_topic.*' => [
+            'nullable',
+            'string',
+            'max:1000',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | LEARNING OBJECTIVES
+        |--------------------------------------------------------------------------
+        */
+
+        'learning_objectives' => [
+            'required',
+            'array',
+            'min:1',
+        ],
+
+        'learning_objectives.*' => [
+            'required',
+            'string',
+            'max:2000',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | REFERENCE MATERIALS
+        |--------------------------------------------------------------------------
+        */
+
+        'reference_materials' => [
+            'nullable',
+            'array',
+        ],
+
+        'reference_materials.*' => [
+            'nullable',
+            'string',
+            'max:2000',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | PRE-REQUISITE KNOWLEDGE
+        |--------------------------------------------------------------------------
+        */
+
+        'pre_requisite_knowledge' => [
+            'nullable',
+            'string',
+            'max:5000',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | INSTRUCTIONAL MATERIALS
+        |--------------------------------------------------------------------------
+        */
+
+        'instructional_materials' => [
+            'nullable',
+            'array',
+        ],
+
+        'instructional_materials.*' => [
+            'nullable',
+            'string',
+            'max:2000',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | INTRODUCTION
+        |--------------------------------------------------------------------------
+        */
+
+        'introduction_teacher_activities' => [
+            'nullable',
+            'array',
+        ],
+
+        'introduction_teacher_activities.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        'introduction_student_activities' => [
+            'nullable',
+            'array',
+        ],
+
+        'introduction_student_activities.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        'introduction_learning_points' => [
+            'nullable',
+            'array',
+        ],
+
+        'introduction_learning_points.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | STEP I
+        |--------------------------------------------------------------------------
+        */
+
+        'step1_teacher_activities' => [
+            'nullable',
+            'array',
+        ],
+
+        'step1_teacher_activities.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        'step1_student_activities' => [
+            'nullable',
+            'array',
+        ],
+
+        'step1_student_activities.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        'step1_learning_points' => [
+            'nullable',
+            'array',
+        ],
+
+        'step1_learning_points.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | STEP II
+        |--------------------------------------------------------------------------
+        */
+
+        'step2_teacher_activities' => [
+            'nullable',
+            'array',
+        ],
+
+        'step2_teacher_activities.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        'step2_student_activities' => [
+            'nullable',
+            'array',
+        ],
+
+        'step2_student_activities.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        'step2_learning_points' => [
+            'nullable',
+            'array',
+        ],
+
+        'step2_learning_points.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | STEP III
+        |--------------------------------------------------------------------------
+        */
+
+        'step3_teacher_activities' => [
+            'nullable',
+            'array',
+        ],
+
+        'step3_teacher_activities.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        'step3_student_activities' => [
+            'nullable',
+            'array',
+        ],
+
+        'step3_student_activities.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        'step3_learning_points' => [
+            'nullable',
+            'array',
+        ],
+
+        'step3_learning_points.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | EVALUATION
+        |--------------------------------------------------------------------------
+        */
+
+        'evaluation' => [
+            'nullable',
+            'array',
+        ],
+
+        'evaluation.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | CONCLUSION
+        |--------------------------------------------------------------------------
+        */
+
+        'conclusion' => [
+            'nullable',
+            'array',
+        ],
+
+        'conclusion.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | SUMMARY
+        |--------------------------------------------------------------------------
+        */
+
+        'summary' => [
+            'nullable',
+            'array',
+        ],
+
+        'summary.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | ASSIGNMENT
+        |--------------------------------------------------------------------------
+        */
+
+        'assignment' => [
+            'nullable',
+            'array',
+        ],
+
+        'assignment.*' => [
+            'nullable',
+            'string',
+            'max:3000',
+        ],
+
+    ]);
+
+    /*
+    |--------------------------------------------------------------------------
+    | PREPARE DATA
+    |--------------------------------------------------------------------------
+    */
+
+    $data = $request->only([
+
+        // Basic information
+        'schid',
+        'clsm',
+        'ssn',
+        'trm',
+        'sbj',
+        'theme',
+
+        // Lesson information
+        'date',
+        'time',
+        'duration',
+        'topic',
+
+        // Pre-requisite knowledge
+        'pre_requisite_knowledge',
+    ]);
+
+    /*
+    |--------------------------------------------------------------------------
+    | ARRAY FIELDS
+    |--------------------------------------------------------------------------
+    */
+
+    foreach ($arrayFields as $field) {
+
+        $data[$field] = $request->input(
+            $field,
+            []
+        );
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | CREATE OR UPDATE LESSON PLAN
+    |--------------------------------------------------------------------------
+    */
+
+    $lessonPlan = LessonPlanOption2::updateOrCreate(
+        [
+            'schid' => $request->schid,
+            'clsm' => $request->clsm,
+            'date' => $request->date,
+            'sbj' => $request->sbj,
+            'topic' => $request->topic,
+        ],
+        $data
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | RESPONSE
+    |--------------------------------------------------------------------------
+    */
+
+    return response()->json([
+        'status' => true,
+        'message' => 'Lesson plan saved successfully',
+        'pld' => $lessonPlan,
+    ], 200);
+}
+
 
 }

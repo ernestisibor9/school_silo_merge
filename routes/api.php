@@ -319,6 +319,8 @@ Route::group([
     Route::post('setLessonPlanOption', [ApiController::class, 'setLessonPlanOption']);
     Route::post('updateLessonPlanOption', [ApiController::class, 'updateLessonPlanOption']);
 
+    Route::post('setLessonPlanOption2', [ApiController::class, 'setLessonPlanOption2']);
+
     Route::post('/allStudentResultsComment', [ApiController::class, 'allStudentResultsComment']);
     Route::get('getAllSubjects', [ApiController::class, 'getAllSubjects']);
 
