@@ -60404,4 +60404,392 @@ public function updateLessonPlanOption2(Request $request)
 }
 
 
+
+
+
+
+
+/**
+ * @OA\Get(
+ *     path="/api/lesson-plan-option2/weekly/{schid}/{ssn}/{trm}/{clsm}",
+ *     summary="Get Lesson Plan Option 2 records",
+ *     tags={"Api"},
+ *     security={{"bearerAuth": {}}},
+ *     description="Fetch Lesson Plan Option 2 records for a specific school, class, academic session, and term. An optional subject filter can be supplied. Results are ordered by lesson date in ascending order and support pagination. This endpoint does not filter by week because Lesson Plan Option 2 has no weekly column.",
+ *
+ *     @OA\Parameter(
+ *         name="schid",
+ *         in="path",
+ *         required=true,
+ *         description="School ID",
+ *         @OA\Schema(type="string", example="3599")
+ *     ),
+ *
+ *     @OA\Parameter(
+ *         name="ssn",
+ *         in="path",
+ *         required=true,
+ *         description="Academic session",
+ *         @OA\Schema(type="string", example="2026")
+ *     ),
+ *
+ *     @OA\Parameter(
+ *         name="trm",
+ *         in="path",
+ *         required=true,
+ *         description="Term number",
+ *         @OA\Schema(type="integer", example=3)
+ *     ),
+ *
+ *     @OA\Parameter(
+ *         name="clsm",
+ *         in="path",
+ *         required=true,
+ *         description="Class ID",
+ *         @OA\Schema(type="string", example="9")
+ *     ),
+ *
+ *     @OA\Parameter(
+ *         name="sbj",
+ *         in="query",
+ *         required=false,
+ *         description="Subject name. Leave empty to retrieve lesson plans for all subjects.",
+ *         @OA\Schema(
+ *             type="string",
+ *             example="PRE-VOCATIONAL STUDIES"
+ *         )
+ *     ),
+ *
+ *     @OA\Parameter(
+ *         name="start",
+ *         in="query",
+ *         required=false,
+ *         description="Pagination starting index. Defaults to 0.",
+ *         @OA\Schema(
+ *             type="integer",
+ *             minimum=0,
+ *             example=0,
+ *             default=0
+ *         )
+ *     ),
+ *
+ *     @OA\Parameter(
+ *         name="count",
+ *         in="query",
+ *         required=false,
+ *         description="Number of lesson plans to retrieve. Defaults to 20. Maximum allowed value is 100.",
+ *         @OA\Schema(
+ *             type="integer",
+ *             minimum=1,
+ *             maximum=100,
+ *             example=20,
+ *             default=20
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="Lesson Plan Option 2 records retrieved successfully",
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(
+ *                 property="status",
+ *                 type="boolean",
+ *                 example=true
+ *             ),
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="Success"
+ *             ),
+ *             @OA\Property(
+ *                 property="pld",
+ *                 type="object",
+ *                 @OA\Property(
+ *                     property="schid",
+ *                     type="string",
+ *                     example="3599"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="ssn",
+ *                     type="string",
+ *                     example="2026"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="trm",
+ *                     type="integer",
+ *                     example=3
+ *                 ),
+ *                 @OA\Property(
+ *                     property="clsm",
+ *                     type="string",
+ *                     example="9"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="sbj",
+ *                     type="string",
+ *                     nullable=true,
+ *                     example="PRE-VOCATIONAL STUDIES"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="count",
+ *                     type="integer",
+ *                     example=1
+ *                 ),
+ *                 @OA\Property(
+ *                     property="lesson_plans",
+ *                     type="array",
+ *                     @OA\Items(
+ *                         type="object",
+ *                         @OA\Property(
+ *                             property="id",
+ *                             type="integer",
+ *                             example=1
+ *                         ),
+ *                         @OA\Property(
+ *                             property="schid",
+ *                             type="string",
+ *                             example="3599"
+ *                         ),
+ *                         @OA\Property(
+ *                             property="clsm",
+ *                             type="string",
+ *                             example="9"
+ *                         ),
+ *                         @OA\Property(
+ *                             property="ssn",
+ *                             type="string",
+ *                             example="2026"
+ *                         ),
+ *                         @OA\Property(
+ *                             property="trm",
+ *                             type="string",
+ *                             example="3"
+ *                         ),
+ *                         @OA\Property(
+ *                             property="sbj",
+ *                             type="string",
+ *                             example="PRE-VOCATIONAL STUDIES"
+ *                         ),
+ *                         @OA\Property(
+ *                             property="theme",
+ *                             type="string",
+ *                             example="Creative Arts"
+ *                         ),
+ *                         @OA\Property(
+ *                             property="date",
+ *                             type="string",
+ *                             format="date",
+ *                             example="2026-11-30"
+ *                         ),
+ *                         @OA\Property(
+ *                             property="time",
+ *                             type="string",
+ *                             example="11:05:00"
+ *                         ),
+ *                         @OA\Property(
+ *                             property="duration",
+ *                             type="string",
+ *                             example="35 minutes"
+ *                         ),
+ *                         @OA\Property(
+ *                             property="topic",
+ *                             type="string",
+ *                             example="Introduction to Tie and Dye"
+ *                         ),
+ *                         @OA\Property(
+ *                             property="sub_topic",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={
+ *                                 "Meaning of tie and dye",
+ *                                 "Materials used for tie and dye"
+ *                             }
+ *                         ),
+ *                         @OA\Property(
+ *                             property="learning_objectives",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={
+ *                                 "Define tie and dye",
+ *                                 "Identify materials used for tie and dye"
+ *                             }
+ *                         ),
+ *                         @OA\Property(
+ *                             property="reference_materials",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="pre_requisite_knowledge",
+ *                             type="string",
+ *                             example="Pupils have previously learned about colours and dyeing."
+ *                         ),
+ *                         @OA\Property(
+ *                             property="instructional_materials",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="introduction_teacher_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="introduction_student_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="introduction_learning_points",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="step1_teacher_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="step1_student_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="step1_learning_points",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="step2_teacher_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="step2_student_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="step2_learning_points",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="step3_teacher_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="step3_student_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="step3_learning_points",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="evaluation",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="conclusion",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="summary",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="assignment",
+ *                             type="array",
+ *                             @OA\Items(type="string")
+ *                         ),
+ *                         @OA\Property(
+ *                             property="created_at",
+ *                             type="string",
+ *                             format="date-time",
+ *                             example="2026-11-30T16:03:01"
+ *                         ),
+ *                         @OA\Property(
+ *                             property="updated_at",
+ *                             type="string",
+ *                             format="date-time",
+ *                             example="2026-11-30T16:03:01"
+ *                         )
+ *                     )
+ *                 )
+ *             )
+ *         )
+ *     )
+ * )
+ */
+
+
+public function getWeeklyLessonPlanOption2($schid, $ssn, $trm, $clsm)
+{
+    $start = (int) request()->input('start', 0);
+    $count = (int) request()->input('count', 20);
+
+    // Prevent invalid pagination values.
+    $start = max(0, $start);
+    $count = max(1, min($count, 100));
+
+    $sbj = request()->input('sbj', null);
+
+    $query = LessonPlanOption2::where('schid', $schid)
+        ->where('clsm', $clsm)
+        ->where('ssn', $ssn)
+        ->where('trm', $trm);
+
+    /*
+    |--------------------------------------------------------------------------
+    | FILTER BY SUBJECT
+    |--------------------------------------------------------------------------
+    */
+
+    if ($sbj !== null && trim($sbj) !== '') {
+        $query->where('sbj', trim(urldecode($sbj)));
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | RETRIEVE LESSON PLANS
+    |--------------------------------------------------------------------------
+    */
+
+    $lessonPlan = $query
+        ->orderBy('date', 'asc')
+        ->skip($start)
+        ->take($count)
+        ->get();
+
+    /*
+    |--------------------------------------------------------------------------
+    | RESPONSE
+    |--------------------------------------------------------------------------
+    */
+
+    return response()->json([
+        'status' => true,
+        'message' => 'Success',
+        'pld' => [
+            'schid' => $schid,
+            'ssn' => $ssn,
+            'trm' => (int) $trm,
+            'clsm' => $clsm,
+            'sbj' => $sbj,
+            'count' => $lessonPlan->count(),
+            'lesson_plans' => $lessonPlan,
+        ],
+    ]);
+}
+
+
+
 }
