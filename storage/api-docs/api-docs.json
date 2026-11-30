@@ -40768,6 +40768,406 @@
                 ]
             }
         },
+        "/api/getLessonPlansByWeekFilterOption2/{schid}/{ssn}/{trm}": {
+            "get": {
+                "tags": [
+                    "Api"
+                ],
+                "summary": "Fetch weekly lesson plans by date range",
+                "description": "Returns lesson plans for a specific school, academic session and term within the supplied date range. Uses the lesson_plan_option2s table.",
+                "operationId": "getLessonPlansByWeekFilterOption2",
+                "parameters": [
+                    {
+                        "name": "schid",
+                        "in": "path",
+                        "description": "School ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 3599
+                        }
+                    },
+                    {
+                        "name": "ssn",
+                        "in": "path",
+                        "description": "Academic session (year)",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 2026
+                        }
+                    },
+                    {
+                        "name": "trm",
+                        "in": "path",
+                        "description": "Academic term (1 = First Term, 2 = Second Term, 3 = Third Term)",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 3
+                        }
+                    },
+                    {
+                        "name": "start_date",
+                        "in": "query",
+                        "description": "Start date of the week/date range (YYYY-MM-DD)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-11-30"
+                        }
+                    },
+                    {
+                        "name": "end_date",
+                        "in": "query",
+                        "description": "End date of the week/date range (YYYY-MM-DD). Must be on or after start_date.",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-12-05"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lesson plans fetched successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lesson plans fetched successfully"
+                                        },
+                                        "pld": {
+                                            "properties": {
+                                                "plan_type": {
+                                                    "type": "string",
+                                                    "example": "weekly"
+                                                },
+                                                "start_date": {
+                                                    "type": "string",
+                                                    "format": "date",
+                                                    "example": "2026-11-30"
+                                                },
+                                                "end_date": {
+                                                    "type": "string",
+                                                    "format": "date",
+                                                    "example": "2026-12-05"
+                                                },
+                                                "schid": {
+                                                    "type": "integer",
+                                                    "example": 3599
+                                                },
+                                                "ssn": {
+                                                    "type": "integer",
+                                                    "example": 2026
+                                                },
+                                                "trm": {
+                                                    "type": "integer",
+                                                    "example": 3
+                                                },
+                                                "count": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "lesson_plans": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "schid": {
+                                                                "type": "integer",
+                                                                "example": 3599
+                                                            },
+                                                            "clsm": {
+                                                                "type": "integer",
+                                                                "example": 9
+                                                            },
+                                                            "ssn": {
+                                                                "type": "integer",
+                                                                "example": 2026
+                                                            },
+                                                            "trm": {
+                                                                "type": "integer",
+                                                                "example": 3
+                                                            },
+                                                            "sbj": {
+                                                                "type": "string",
+                                                                "example": "PRE-VOCATIONAL STUDIES"
+                                                            },
+                                                            "theme": {
+                                                                "type": "string",
+                                                                "example": "Creative Arts"
+                                                            },
+                                                            "date": {
+                                                                "type": "string",
+                                                                "format": "date",
+                                                                "example": "2026-11-30"
+                                                            },
+                                                            "time": {
+                                                                "type": "string",
+                                                                "example": "11:05:00"
+                                                            },
+                                                            "duration": {
+                                                                "type": "string",
+                                                                "example": "35 minutes"
+                                                            },
+                                                            "topic": {
+                                                                "type": "string",
+                                                                "example": "Introduction to Tie and Dye"
+                                                            },
+                                                            "sub_topic": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Meaning of tie and dye",
+                                                                    "Materials used for tie and dye"
+                                                                ]
+                                                            },
+                                                            "learning_objectives": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Define tie and dye",
+                                                                    "Identify materials used for tie and dye"
+                                                                ]
+                                                            },
+                                                            "reference_materials": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Primary School Creative Arts Textbook",
+                                                                    "Online materials"
+                                                                ]
+                                                            },
+                                                            "pre_requisite_knowledge": {
+                                                                "type": "string",
+                                                                "example": "Pupils have previously learned about colours and dyes."
+                                                            },
+                                                            "instructional_materials": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Water",
+                                                                    "Dye",
+                                                                    "Bucket",
+                                                                    "Cloth"
+                                                                ]
+                                                            },
+                                                            "introduction_teacher_activities": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Teacher introduces the topic by asking pupils questions."
+                                                                ]
+                                                            },
+                                                            "introduction_student_activities": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Pupils respond to the teacher's questions."
+                                                                ]
+                                                            },
+                                                            "introduction_learning_points": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Introduction to tie and dye"
+                                                                ]
+                                                            },
+                                                            "step1_teacher_activities": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Teacher explains the meaning of tie and dye."
+                                                                ]
+                                                            },
+                                                            "step1_student_activities": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Pupils listen and explain tie and dye."
+                                                                ]
+                                                            },
+                                                            "step1_learning_points": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Meaning of tie and dye"
+                                                                ]
+                                                            },
+                                                            "step2_teacher_activities": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Teacher displays materials used for tie and dye."
+                                                                ]
+                                                            },
+                                                            "step2_student_activities": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Pupils identify the displayed materials."
+                                                                ]
+                                                            },
+                                                            "step2_learning_points": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Materials used for tie and dye"
+                                                                ]
+                                                            },
+                                                            "step3_teacher_activities": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Teacher demonstrates how tie and dye is done."
+                                                                ]
+                                                            },
+                                                            "step3_student_activities": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Pupils observe the demonstration."
+                                                                ]
+                                                            },
+                                                            "step3_learning_points": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Practical application of tie and dye"
+                                                                ]
+                                                            },
+                                                            "evaluation": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Define tie and dye.",
+                                                                    "Mention five materials used for tie and dye."
+                                                                ]
+                                                            },
+                                                            "conclusion": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Teacher concludes the lesson by revising the important points."
+                                                                ]
+                                                            },
+                                                            "summary": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Teacher summarizes the meaning and materials used for tie and dye."
+                                                                ]
+                                                            },
+                                                            "assignment": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "example": [
+                                                                    "Bring one material used for tie and dye."
+                                                                ]
+                                                            },
+                                                            "created_at": {
+                                                                "type": "string",
+                                                                "format": "date-time",
+                                                                "example": "2026-11-30T16:03:01"
+                                                            },
+                                                            "updated_at": {
+                                                                "type": "string",
+                                                                "format": "date-time",
+                                                                "example": "2026-11-30T16:03:01"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid or missing date range",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "The start date field is required."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/billing/school-bills/{schid}": {
             "get": {
                 "tags": [
