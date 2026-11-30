@@ -60792,4 +60792,284 @@ public function getWeeklyLessonPlanOption2($schid, $ssn, $trm, $clsm)
 
 
 
+
+
+/**
+ * @OA\Get(
+ *     path="/api/getLessonPlansByTermOption2/{schid}/{ssn}/{trm}/{sbj}",
+ *     operationId="getLessonPlansByTermOption2",
+ *     tags={"Api"},
+ *     security={{"bearerAuth": {}}},
+ *     summary="Get termly lesson plans (Option 2) by subject",
+ *     description="Fetch all lesson plans for a specific school, academic session, term, and subject from the Lesson Plan Option 2 table. Results are ordered by date in ascending order.",
+ *
+ *     @OA\Parameter(
+ *         name="schid",
+ *         in="path",
+ *         required=true,
+ *         description="School ID",
+ *         @OA\Schema(type="integer", example=3599)
+ *     ),
+ *
+ *     @OA\Parameter(
+ *         name="ssn",
+ *         in="path",
+ *         required=true,
+ *         description="Academic session",
+ *         @OA\Schema(type="integer", example=2026)
+ *     ),
+ *
+ *     @OA\Parameter(
+ *         name="trm",
+ *         in="path",
+ *         required=true,
+ *         description="Academic term (1 = First Term, 2 = Second Term, 3 = Third Term)",
+ *         @OA\Schema(type="integer", example=3)
+ *     ),
+ *
+ *     @OA\Parameter(
+ *         name="sbj",
+ *         in="path",
+ *         required=true,
+ *         description="Subject name to filter lesson plans",
+ *         @OA\Schema(type="string", example="PRE-VOCATIONAL STUDIES")
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="Termly lesson plans fetched successfully",
+ *         @OA\JsonContent(
+ *             type="object",
+ *
+ *             @OA\Property(property="status", type="boolean", example=true),
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="Termly lesson plans fetched successfully"
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="pld",
+ *                 type="object",
+ *
+ *                 @OA\Property(property="plan_type", type="string", example="termly"),
+ *                 @OA\Property(property="schid", type="integer", example=3599),
+ *                 @OA\Property(property="ssn", type="integer", example=2026),
+ *                 @OA\Property(property="trm", type="integer", example=3),
+ *                 @OA\Property(property="sbj", type="string", example="PRE-VOCATIONAL STUDIES"),
+ *                 @OA\Property(property="count", type="integer", example=1),
+ *
+ *                 @OA\Property(
+ *                     property="lesson_plans",
+ *                     type="array",
+ *
+ *                     @OA\Items(
+ *                         type="object",
+ *
+ *                         @OA\Property(property="id", type="integer", example=1),
+ *                         @OA\Property(property="schid", type="integer", example=3599),
+ *                         @OA\Property(property="clsm", type="integer", example=9),
+ *                         @OA\Property(property="ssn", type="integer", example=2026),
+ *                         @OA\Property(property="trm", type="integer", example=3),
+ *                         @OA\Property(property="sbj", type="string", example="PRE-VOCATIONAL STUDIES"),
+ *                         @OA\Property(property="theme", type="string", example="Creative Arts"),
+ *                         @OA\Property(property="date", type="string", format="date", example="2026-11-30"),
+ *                         @OA\Property(property="time", type="string", example="11:05:00"),
+ *                         @OA\Property(property="duration", type="string", example="35 minutes"),
+ *                         @OA\Property(property="topic", type="string", example="Introduction to Tie and Dye"),
+ *
+ *                         @OA\Property(
+ *                             property="sub_topic",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Meaning of tie and dye", "Materials used for tie and dye"}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="learning_objectives",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Define tie and dye", "Identify materials used for tie and dye"}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="reference_materials",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Primary School Creative Arts Textbook", "Online materials"}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="pre_requisite_knowledge",
+ *                             type="string",
+ *                             example="Pupils have previously learned about colours and dyes."
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="instructional_materials",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Water", "Dye", "Bucket", "Cloth"}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="introduction_teacher_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Teacher introduces the topic by asking pupils questions."}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="introduction_student_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Pupils respond to the teacher's questions."}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="introduction_learning_points",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Introduction to tie and dye"}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="step1_teacher_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Teacher explains the meaning of tie and dye."}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="step1_student_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Pupils listen and explain tie and dye."}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="step1_learning_points",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Meaning of tie and dye"}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="step2_teacher_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Teacher displays materials used for tie and dye."}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="step2_student_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Pupils identify the displayed materials."}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="step2_learning_points",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Materials used for tie and dye"}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="step3_teacher_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Teacher demonstrates how tie and dye is done."}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="step3_student_activities",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Pupils observe the demonstration."}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="step3_learning_points",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Practical application of tie and dye"}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="evaluation",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Define tie and dye.", "Mention five materials used for tie and dye."}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="conclusion",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Teacher concludes the lesson by revising the important points."}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="summary",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Teacher summarizes the meaning and materials used for tie and dye."}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="assignment",
+ *                             type="array",
+ *                             @OA\Items(type="string"),
+ *                             example={"Bring one material used for tie and dye."}
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="created_at",
+ *                             type="string",
+ *                             format="date-time",
+ *                             example="2026-11-30T16:03:01"
+ *                         ),
+ *
+ *                         @OA\Property(
+ *                             property="updated_at",
+ *                             type="string",
+ *                             format="date-time",
+ *                             example="2026-11-30T16:03:01"
+ *                         )
+ *                     )
+ *                 )
+ *             )
+ *         )
+ *     )
+ * )
+ */
+
+public function getLessonPlansByTermOption2($schid, $ssn, $trm, $sbj)
+{
+    // Fetch termly lesson plans for the specific school, session,
+    // term and subject.
+    $lessonPlans = LessonPlanOption2::where('schid', $schid)
+        ->where('ssn', $ssn)
+        ->where('trm', $trm)
+        ->where('sbj', trim(urldecode($sbj)))
+        ->orderBy('date', 'asc')
+        ->get();
+
+    return response()->json([
+        'status' => true,
+        'message' => 'Termly lesson plans fetched successfully',
+        'pld' => [
+            'plan_type' => 'termly',
+            'schid' => $schid,
+            'ssn' => $ssn,
+            'trm' => (int) $trm,
+            'sbj' => trim(urldecode($sbj)),
+            'count' => $lessonPlans->count(),
+            'lesson_plans' => $lessonPlans,
+        ],
+    ], 200);
+}
+
+
 }
