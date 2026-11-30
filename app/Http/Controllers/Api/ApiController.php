@@ -59483,4 +59483,925 @@ public function getSingleLessonPlanOption2(
 
 
 
+
+
+
+/**
+ * @OA\Post(
+ *     path="/api/updateLessonPlanOption2",
+ *     summary="Update an existing Lesson Plan Option 2",
+ *     tags={"Api"},
+ *     security={{"bearerAuth":{}}},
+ *     description="Updates an existing Lesson Plan Option 2. Only fields supplied in the request are updated. The identification fields (id, schid, clsm, ssn, trm, and sbj) are required to locate the correct lesson plan. Repeatable lesson-plan fields are arrays of strings. For multipart/form-data requests, submit array values using repeated field names with [] such as step1_teacher_activities[].",
+ *
+ *     @OA\RequestBody(
+ *         required=true,
+ *
+ *         @OA\MediaType(
+ *             mediaType="multipart/form-data",
+ *
+ *             @OA\Schema(
+ *                 type="object",
+ *                 required={
+ *                     "id",
+ *                     "schid",
+ *                     "clsm",
+ *                     "ssn",
+ *                     "trm",
+ *                     "sbj"
+ *                 },
+ *
+ *                 @OA\Property(
+ *                     property="id",
+ *                     type="integer",
+ *                     example=1
+ *                 ),
+ *                 @OA\Property(
+ *                     property="schid",
+ *                     type="string",
+ *                     example="3599"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="clsm",
+ *                     type="string",
+ *                     example="9"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="ssn",
+ *                     type="string",
+ *                     example="2026"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="trm",
+ *                     type="string",
+ *                     example="3"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="sbj",
+ *                     type="string",
+ *                     example="PRE-VOCATIONAL STUDIES"
+ *                 ),
+ *
+ *                 @OA\Property(
+ *                     property="theme",
+ *                     type="string",
+ *                     nullable=true,
+ *                     example="Creative Arts"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="date",
+ *                     type="string",
+ *                     format="date",
+ *                     nullable=true,
+ *                     example="2026-11-30"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="time",
+ *                     type="string",
+ *                     nullable=true,
+ *                     example="11:05:00",
+ *                     description="Lesson start time. Example uses HH:mm:ss format."
+ *                 ),
+ *                 @OA\Property(
+ *                     property="duration",
+ *                     type="string",
+ *                     nullable=true,
+ *                     example="35 minutes"
+ *                 ),
+ *                 @OA\Property(
+ *                     property="topic",
+ *                     type="string",
+ *                     nullable=true,
+ *                     example="Introduction to Tie and Dye"
+ *                 ),
+ *
+ *                 @OA\Property(
+ *                     property="sub_topic",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of lesson sub-topics. For multipart/form-data, submit repeated fields using sub_topic[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Meaning of tie and dye",
+ *                         "Materials used for tie and dye"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="learning_objectives",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of learning objectives. For multipart/form-data, submit repeated fields using learning_objectives[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Define tie and dye",
+ *                         "Identify materials used for tie and dye"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="reference_materials",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of reference materials. For multipart/form-data, submit repeated fields using reference_materials[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Basic Technology Textbook",
+ *                         "Teacher's Guide"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="pre_requisite_knowledge",
+ *                     type="string",
+ *                     nullable=true,
+ *                     example="Students have basic knowledge of fabric and colours."
+ *                 ),
+ *                 @OA\Property(
+ *                     property="instructional_materials",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of instructional materials. For multipart/form-data, submit repeated fields using instructional_materials[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "White fabric",
+ *                         "Dye",
+ *                         "Rubber bands",
+ *                         "Water"
+ *                     }
+ *                 ),
+ *
+ *                 @OA\Property(
+ *                     property="introduction_teacher_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of teacher activities during the introduction. For multipart/form-data, submit repeated fields using introduction_teacher_activities[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Teacher introduces the topic",
+ *                         "Teacher asks students questions about fabric decoration"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="introduction_student_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of student activities during the introduction. For multipart/form-data, submit repeated fields using introduction_student_activities[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Students listen attentively",
+ *                         "Students respond to the teacher's questions"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="introduction_learning_points",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of learning points from the introduction. For multipart/form-data, submit repeated fields using introduction_learning_points[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Introduction to fabric decoration",
+ *                         "Meaning of tie and dye"
+ *                     }
+ *                 ),
+ *
+ *                 @OA\Property(
+ *                     property="step1_teacher_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of teacher activities for Step 1. For multipart/form-data, submit repeated fields using step1_teacher_activities[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Teacher explains the meaning of tie and dye",
+ *                         "Teacher gives practical examples"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="step1_student_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of student activities for Step 1. For multipart/form-data, submit repeated fields using step1_student_activities[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Students listen to the explanation",
+ *                         "Students ask questions"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="step1_learning_points",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of learning points for Step 1. For multipart/form-data, submit repeated fields using step1_learning_points[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Tie and dye is a fabric decoration technique",
+ *                         "Different patterns can be created"
+ *                     }
+ *                 ),
+ *
+ *                 @OA\Property(
+ *                     property="step2_teacher_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of teacher activities for Step 2. For multipart/form-data, submit repeated fields using step2_teacher_activities[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Teacher identifies the materials needed",
+ *                         "Teacher demonstrates how to prepare the fabric"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="step2_student_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of student activities for Step 2. For multipart/form-data, submit repeated fields using step2_student_activities[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Students identify the materials",
+ *                         "Students observe the demonstration"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="step2_learning_points",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of learning points for Step 2. For multipart/form-data, submit repeated fields using step2_learning_points[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Materials required for tie and dye",
+ *                         "Preparation of fabric before dyeing"
+ *                     }
+ *                 ),
+ *
+ *                 @OA\Property(
+ *                     property="step3_teacher_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of teacher activities for Step 3. For multipart/form-data, submit repeated fields using step3_teacher_activities[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Teacher demonstrates the tie and dye process",
+ *                         "Teacher explains the safety precautions"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="step3_student_activities",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of student activities for Step 3. For multipart/form-data, submit repeated fields using step3_student_activities[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Students observe the demonstration",
+ *                         "Students describe the steps involved"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="step3_learning_points",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of learning points for Step 3. For multipart/form-data, submit repeated fields using step3_learning_points[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Steps involved in tie and dye",
+ *                         "Safety precautions when handling dye"
+ *                     }
+ *                 ),
+ *
+ *                 @OA\Property(
+ *                     property="evaluation",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of evaluation questions or assessment points. For multipart/form-data, submit repeated fields using evaluation[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "What is tie and dye?",
+ *                         "Mention three materials used for tie and dye."
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="conclusion",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of conclusion items. For multipart/form-data, submit repeated fields using conclusion[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Teacher summarizes the lesson",
+ *                         "Students explain what they have learned"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="summary",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of summary items. For multipart/form-data, submit repeated fields using summary[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Tie and dye is used to decorate fabrics",
+ *                         "Different materials are required for the process"
+ *                     }
+ *                 ),
+ *                 @OA\Property(
+ *                     property="assignment",
+ *                     type="array",
+ *                     nullable=true,
+ *                     description="Array of assignment items. For multipart/form-data, submit repeated fields using assignment[].",
+ *                     @OA\Items(type="string"),
+ *                     example={
+ *                         "Write five materials used in tie and dye",
+ *                         "Describe the steps involved in tie and dye"
+ *                     }
+ *                 )
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="Lesson plan updated successfully",
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(
+ *                 property="status",
+ *                 type="boolean",
+ *                 example=true
+ *             ),
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="Lesson Plan updated successfully"
+ *             ),
+ *             @OA\Property(
+ *                 property="pld",
+ *                 type="object",
+ *                 description="Updated Lesson Plan Option 2 record."
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=404,
+ *         description="Lesson plan not found",
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(
+ *                 property="status",
+ *                 type="boolean",
+ *                 example=false
+ *             ),
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="Lesson Plan not found"
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=400,
+ *         description="No valid fields provided for update",
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(
+ *                 property="status",
+ *                 type="boolean",
+ *                 example=false
+ *             ),
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="No valid fields provided for update"
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=422,
+ *         description="Validation error",
+ *         @OA\JsonContent(
+ *             type="object",
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="The given data was invalid."
+ *             ),
+ *             @OA\Property(
+ *                 property="errors",
+ *                 type="object"
+ *             )
+ *         )
+ *     )
+ * )
+ */
+
+
+public function updateLessonPlanOption2(Request $request)
+{
+    /*
+    |--------------------------------------------------------------------------
+    | ARRAY FIELDS
+    |--------------------------------------------------------------------------
+    */
+
+    $arrayFields = [
+        'sub_topic',
+        'learning_objectives',
+        'reference_materials',
+        'instructional_materials',
+
+        'introduction_teacher_activities',
+        'introduction_student_activities',
+        'introduction_learning_points',
+
+        'step1_teacher_activities',
+        'step1_student_activities',
+        'step1_learning_points',
+
+        'step2_teacher_activities',
+        'step2_student_activities',
+        'step2_learning_points',
+
+        'step3_teacher_activities',
+        'step3_student_activities',
+        'step3_learning_points',
+
+        'evaluation',
+        'conclusion',
+        'summary',
+        'assignment',
+    ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | NORMALIZE ARRAY FIELDS
+    |--------------------------------------------------------------------------
+    |
+    | Supports:
+    | 1. Single string
+    | 2. JSON array string
+    | 3. Multipart array field[]
+    | 4. Comma-separated string
+    |
+    */
+
+    foreach ($arrayFields as $field) {
+
+        if (! $request->has($field)) {
+            continue;
+        }
+
+        $value = $request->input($field);
+
+        /*
+        |--------------------------------------------------------------------------
+        | ALREADY ARRAY
+        |--------------------------------------------------------------------------
+        */
+
+        if (is_array($value)) {
+
+            $value = array_map(function ($item) {
+                return is_string($item) ? trim($item) : $item;
+            }, $value);
+
+            $request->merge([
+                $field => $value,
+            ]);
+
+            continue;
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | STRING
+        |--------------------------------------------------------------------------
+        */
+
+        if (is_string($value)) {
+
+            $value = trim($value);
+
+            /*
+            |--------------------------------------------------------------------------
+            | EMPTY STRING
+            |--------------------------------------------------------------------------
+            */
+
+            if ($value === '') {
+
+                $request->merge([
+                    $field => [],
+                ]);
+
+                continue;
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | TRY JSON
+            |--------------------------------------------------------------------------
+            */
+
+            $jsonCandidate = str_replace("'", '"', $value);
+
+            $decoded = json_decode($jsonCandidate, true);
+
+            if (
+                json_last_error() === JSON_ERROR_NONE &&
+                is_array($decoded)
+            ) {
+
+                $decoded = array_map(function ($item) {
+                    return is_string($item) ? trim($item) : $item;
+                }, $decoded);
+
+                $request->merge([
+                    $field => $decoded,
+                ]);
+
+                continue;
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | COMMA-SEPARATED STRING
+            |--------------------------------------------------------------------------
+            */
+
+            if (str_contains($value, ',')) {
+
+                $items = array_map('trim', explode(',', $value));
+
+                $items = array_values(array_filter(
+                    $items,
+                    function ($item) {
+                        return $item !== '';
+                    }
+                ));
+
+                $request->merge([
+                    $field => $items,
+                ]);
+
+                continue;
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | SINGLE STRING
+            |--------------------------------------------------------------------------
+            */
+
+            $request->merge([
+                $field => [$value],
+            ]);
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | VALIDATION
+    |--------------------------------------------------------------------------
+    */
+
+    $validated = $request->validate([
+
+        /*
+        |--------------------------------------------------------------------------
+        | IDENTIFICATION
+        |--------------------------------------------------------------------------
+        */
+
+        'id' => [
+            'required',
+            'integer',
+        ],
+
+        'schid' => [
+            'required',
+            'string',
+            'max:255',
+        ],
+
+        'clsm' => [
+            'required',
+            'string',
+            'max:255',
+        ],
+
+        'ssn' => [
+            'required',
+            'string',
+            'max:255',
+        ],
+
+        'trm' => [
+            'required',
+            'string',
+            'max:255',
+        ],
+
+        'sbj' => [
+            'required',
+            'string',
+            'max:255',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | LESSON PLAN DETAILS
+        |--------------------------------------------------------------------------
+        */
+
+        'theme' => [
+            'sometimes',
+            'nullable',
+            'string',
+            'max:255',
+        ],
+
+        'date' => [
+            'sometimes',
+            'nullable',
+            'date',
+        ],
+
+        'time' => [
+            'sometimes',
+            'nullable',
+            'date_format:H:i',
+        ],
+
+        'duration' => [
+            'sometimes',
+            'nullable',
+            'string',
+            'max:255',
+        ],
+
+        'topic' => [
+            'sometimes',
+            'nullable',
+            'string',
+            'max:255',
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | ARRAY FIELDS
+        |--------------------------------------------------------------------------
+        */
+
+        'sub_topic' => ['sometimes', 'nullable', 'array'],
+        'sub_topic.*' => ['nullable', 'string', 'max:2000'],
+
+        'learning_objectives' => ['sometimes', 'nullable', 'array'],
+        'learning_objectives.*' => ['nullable', 'string', 'max:3000'],
+
+        'reference_materials' => ['sometimes', 'nullable', 'array'],
+        'reference_materials.*' => ['nullable', 'string', 'max:2000'],
+
+        'pre_requisite_knowledge' => [
+            'sometimes',
+            'nullable',
+            'string',
+            'max:5000',
+        ],
+
+        'instructional_materials' => ['sometimes', 'nullable', 'array'],
+        'instructional_materials.*' => ['nullable', 'string', 'max:2000'],
+
+        /*
+        |--------------------------------------------------------------------------
+        | INTRODUCTION
+        |--------------------------------------------------------------------------
+        */
+
+        'introduction_teacher_activities' => ['sometimes', 'nullable', 'array'],
+        'introduction_teacher_activities.*' => ['nullable', 'string', 'max:3000'],
+
+        'introduction_student_activities' => ['sometimes', 'nullable', 'array'],
+        'introduction_student_activities.*' => ['nullable', 'string', 'max:3000'],
+
+        'introduction_learning_points' => ['sometimes', 'nullable', 'array'],
+        'introduction_learning_points.*' => ['nullable', 'string', 'max:3000'],
+
+        /*
+        |--------------------------------------------------------------------------
+        | STEP 1
+        |--------------------------------------------------------------------------
+        */
+
+        'step1_teacher_activities' => ['sometimes', 'nullable', 'array'],
+        'step1_teacher_activities.*' => ['nullable', 'string', 'max:3000'],
+
+        'step1_student_activities' => ['sometimes', 'nullable', 'array'],
+        'step1_student_activities.*' => ['nullable', 'string', 'max:3000'],
+
+        'step1_learning_points' => ['sometimes', 'nullable', 'array'],
+        'step1_learning_points.*' => ['nullable', 'string', 'max:3000'],
+
+        /*
+        |--------------------------------------------------------------------------
+        | STEP 2
+        |--------------------------------------------------------------------------
+        */
+
+        'step2_teacher_activities' => ['sometimes', 'nullable', 'array'],
+        'step2_teacher_activities.*' => ['nullable', 'string', 'max:3000'],
+
+        'step2_student_activities' => ['sometimes', 'nullable', 'array'],
+        'step2_student_activities.*' => ['nullable', 'string', 'max:3000'],
+
+        'step2_learning_points' => ['sometimes', 'nullable', 'array'],
+        'step2_learning_points.*' => ['nullable', 'string', 'max:3000'],
+
+        /*
+        |--------------------------------------------------------------------------
+        | STEP 3
+        |--------------------------------------------------------------------------
+        */
+
+        'step3_teacher_activities' => ['sometimes', 'nullable', 'array'],
+        'step3_teacher_activities.*' => ['nullable', 'string', 'max:3000'],
+
+        'step3_student_activities' => ['sometimes', 'nullable', 'array'],
+        'step3_student_activities.*' => ['nullable', 'string', 'max:3000'],
+
+        'step3_learning_points' => ['sometimes', 'nullable', 'array'],
+        'step3_learning_points.*' => ['nullable', 'string', 'max:3000'],
+
+        /*
+        |--------------------------------------------------------------------------
+        | EVALUATION
+        |--------------------------------------------------------------------------
+        */
+
+        'evaluation' => ['sometimes', 'nullable', 'array'],
+        'evaluation.*' => ['nullable', 'string', 'max:3000'],
+
+        /*
+        |--------------------------------------------------------------------------
+        | CONCLUSION
+        |--------------------------------------------------------------------------
+        */
+
+        'conclusion' => ['sometimes', 'nullable', 'array'],
+        'conclusion.*' => ['nullable', 'string', 'max:3000'],
+
+        /*
+        |--------------------------------------------------------------------------
+        | SUMMARY
+        |--------------------------------------------------------------------------
+        */
+
+        'summary' => ['sometimes', 'nullable', 'array'],
+        'summary.*' => ['nullable', 'string', 'max:3000'],
+
+        /*
+        |--------------------------------------------------------------------------
+        | ASSIGNMENT
+        |--------------------------------------------------------------------------
+        */
+
+        'assignment' => ['sometimes', 'nullable', 'array'],
+        'assignment.*' => ['nullable', 'string', 'max:3000'],
+
+    ]);
+
+    /*
+    |--------------------------------------------------------------------------
+    | FIND EXISTING LESSON PLAN
+    |--------------------------------------------------------------------------
+    |
+    | The ID and other identifying fields ensure that the correct
+    | school's lesson plan is updated.
+    |
+    */
+
+    $lessonPlan = LessonPlanOption2::where('id', $validated['id'])
+        ->where('schid', $validated['schid'])
+        ->where('clsm', $validated['clsm'])
+        ->where('ssn', $validated['ssn'])
+        ->where('trm', $validated['trm'])
+        ->where('sbj', $validated['sbj'])
+        ->first();
+
+    /*
+    |--------------------------------------------------------------------------
+    | LESSON PLAN NOT FOUND
+    |--------------------------------------------------------------------------
+    */
+
+    if (! $lessonPlan) {
+
+        return response()->json([
+            'status' => false,
+            'message' => 'Lesson Plan not found',
+        ], 404);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | PREPARE UPDATE DATA
+    |--------------------------------------------------------------------------
+    |
+    | Only fields supplied in the request are updated.
+    |
+    */
+
+    $updateFields = [
+        'theme',
+        'date',
+        'time',
+        'duration',
+        'topic',
+
+        'sub_topic',
+        'learning_objectives',
+        'reference_materials',
+        'pre_requisite_knowledge',
+        'instructional_materials',
+
+        'introduction_teacher_activities',
+        'introduction_student_activities',
+        'introduction_learning_points',
+
+        'step1_teacher_activities',
+        'step1_student_activities',
+        'step1_learning_points',
+
+        'step2_teacher_activities',
+        'step2_student_activities',
+        'step2_learning_points',
+
+        'step3_teacher_activities',
+        'step3_student_activities',
+        'step3_learning_points',
+
+        'evaluation',
+        'conclusion',
+        'summary',
+        'assignment',
+    ];
+
+    $fieldsToUpdate = [];
+
+    foreach ($updateFields as $field) {
+
+        /*
+        |--------------------------------------------------------------------------
+        | CHECK IF FIELD WAS SUPPLIED
+        |--------------------------------------------------------------------------
+        |
+        | Explicitly supplied null values can clear a field.
+        |
+        */
+
+        if ($request->exists($field)) {
+
+            $fieldsToUpdate[$field] = $request->input($field);
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | NOTHING TO UPDATE
+    |--------------------------------------------------------------------------
+    */
+
+    if (empty($fieldsToUpdate)) {
+
+        return response()->json([
+            'status' => false,
+            'message' => 'No valid fields provided for update',
+        ], 400);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | UPDATE LESSON PLAN
+    |--------------------------------------------------------------------------
+    */
+
+    $lessonPlan->update($fieldsToUpdate);
+
+    /*
+    |--------------------------------------------------------------------------
+    | REFRESH MODEL
+    |--------------------------------------------------------------------------
+    */
+
+    $lessonPlan->refresh();
+
+    /*
+    |--------------------------------------------------------------------------
+    | RESPONSE
+    |--------------------------------------------------------------------------
+    */
+
+    return response()->json([
+        'status' => true,
+        'message' => 'Lesson Plan updated successfully',
+        'pld' => $lessonPlan,
+    ], 200);
+}
+
+
 }

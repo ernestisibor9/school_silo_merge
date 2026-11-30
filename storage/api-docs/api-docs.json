@@ -39649,6 +39649,424 @@
                 ]
             }
         },
+        "/api/updateLessonPlanOption2": {
+            "post": {
+                "tags": [
+                    "Api"
+                ],
+                "summary": "Update an existing Lesson Plan Option 2",
+                "description": "Updates an existing Lesson Plan Option 2. Only fields supplied in the request are updated. The identification fields (id, schid, clsm, ssn, trm, and sbj) are required to locate the correct lesson plan. Repeatable lesson-plan fields are arrays of strings. For multipart/form-data requests, submit array values using repeated field names with [] such as step1_teacher_activities[].",
+                "operationId": "e3cbadfdf24cdcf5fa360cc5b49c5869",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "id",
+                                    "schid",
+                                    "clsm",
+                                    "ssn",
+                                    "trm",
+                                    "sbj"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "schid": {
+                                        "type": "string",
+                                        "example": "3599"
+                                    },
+                                    "clsm": {
+                                        "type": "string",
+                                        "example": "9"
+                                    },
+                                    "ssn": {
+                                        "type": "string",
+                                        "example": "2026"
+                                    },
+                                    "trm": {
+                                        "type": "string",
+                                        "example": "3"
+                                    },
+                                    "sbj": {
+                                        "type": "string",
+                                        "example": "PRE-VOCATIONAL STUDIES"
+                                    },
+                                    "theme": {
+                                        "type": "string",
+                                        "example": "Creative Arts",
+                                        "nullable": true
+                                    },
+                                    "date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-11-30",
+                                        "nullable": true
+                                    },
+                                    "time": {
+                                        "description": "Lesson start time. Example uses HH:mm:ss format.",
+                                        "type": "string",
+                                        "example": "11:05:00",
+                                        "nullable": true
+                                    },
+                                    "duration": {
+                                        "type": "string",
+                                        "example": "35 minutes",
+                                        "nullable": true
+                                    },
+                                    "topic": {
+                                        "type": "string",
+                                        "example": "Introduction to Tie and Dye",
+                                        "nullable": true
+                                    },
+                                    "sub_topic": {
+                                        "description": "Array of lesson sub-topics. For multipart/form-data, submit repeated fields using sub_topic[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Meaning of tie and dye",
+                                            "Materials used for tie and dye"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "learning_objectives": {
+                                        "description": "Array of learning objectives. For multipart/form-data, submit repeated fields using learning_objectives[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Define tie and dye",
+                                            "Identify materials used for tie and dye"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "reference_materials": {
+                                        "description": "Array of reference materials. For multipart/form-data, submit repeated fields using reference_materials[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Basic Technology Textbook",
+                                            "Teacher's Guide"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "pre_requisite_knowledge": {
+                                        "type": "string",
+                                        "example": "Students have basic knowledge of fabric and colours.",
+                                        "nullable": true
+                                    },
+                                    "instructional_materials": {
+                                        "description": "Array of instructional materials. For multipart/form-data, submit repeated fields using instructional_materials[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "White fabric",
+                                            "Dye",
+                                            "Rubber bands",
+                                            "Water"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "introduction_teacher_activities": {
+                                        "description": "Array of teacher activities during the introduction. For multipart/form-data, submit repeated fields using introduction_teacher_activities[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Teacher introduces the topic",
+                                            "Teacher asks students questions about fabric decoration"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "introduction_student_activities": {
+                                        "description": "Array of student activities during the introduction. For multipart/form-data, submit repeated fields using introduction_student_activities[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Students listen attentively",
+                                            "Students respond to the teacher's questions"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "introduction_learning_points": {
+                                        "description": "Array of learning points from the introduction. For multipart/form-data, submit repeated fields using introduction_learning_points[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Introduction to fabric decoration",
+                                            "Meaning of tie and dye"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "step1_teacher_activities": {
+                                        "description": "Array of teacher activities for Step 1. For multipart/form-data, submit repeated fields using step1_teacher_activities[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Teacher explains the meaning of tie and dye",
+                                            "Teacher gives practical examples"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "step1_student_activities": {
+                                        "description": "Array of student activities for Step 1. For multipart/form-data, submit repeated fields using step1_student_activities[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Students listen to the explanation",
+                                            "Students ask questions"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "step1_learning_points": {
+                                        "description": "Array of learning points for Step 1. For multipart/form-data, submit repeated fields using step1_learning_points[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Tie and dye is a fabric decoration technique",
+                                            "Different patterns can be created"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "step2_teacher_activities": {
+                                        "description": "Array of teacher activities for Step 2. For multipart/form-data, submit repeated fields using step2_teacher_activities[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Teacher identifies the materials needed",
+                                            "Teacher demonstrates how to prepare the fabric"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "step2_student_activities": {
+                                        "description": "Array of student activities for Step 2. For multipart/form-data, submit repeated fields using step2_student_activities[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Students identify the materials",
+                                            "Students observe the demonstration"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "step2_learning_points": {
+                                        "description": "Array of learning points for Step 2. For multipart/form-data, submit repeated fields using step2_learning_points[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Materials required for tie and dye",
+                                            "Preparation of fabric before dyeing"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "step3_teacher_activities": {
+                                        "description": "Array of teacher activities for Step 3. For multipart/form-data, submit repeated fields using step3_teacher_activities[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Teacher demonstrates the tie and dye process",
+                                            "Teacher explains the safety precautions"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "step3_student_activities": {
+                                        "description": "Array of student activities for Step 3. For multipart/form-data, submit repeated fields using step3_student_activities[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Students observe the demonstration",
+                                            "Students describe the steps involved"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "step3_learning_points": {
+                                        "description": "Array of learning points for Step 3. For multipart/form-data, submit repeated fields using step3_learning_points[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Steps involved in tie and dye",
+                                            "Safety precautions when handling dye"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "evaluation": {
+                                        "description": "Array of evaluation questions or assessment points. For multipart/form-data, submit repeated fields using evaluation[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "What is tie and dye?",
+                                            "Mention three materials used for tie and dye."
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "conclusion": {
+                                        "description": "Array of conclusion items. For multipart/form-data, submit repeated fields using conclusion[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Teacher summarizes the lesson",
+                                            "Students explain what they have learned"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "summary": {
+                                        "description": "Array of summary items. For multipart/form-data, submit repeated fields using summary[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Tie and dye is used to decorate fabrics",
+                                            "Different materials are required for the process"
+                                        ],
+                                        "nullable": true
+                                    },
+                                    "assignment": {
+                                        "description": "Array of assignment items. For multipart/form-data, submit repeated fields using assignment[].",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Write five materials used in tie and dye",
+                                            "Describe the steps involved in tie and dye"
+                                        ],
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Lesson plan updated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lesson Plan updated successfully"
+                                        },
+                                        "pld": {
+                                            "description": "Updated Lesson Plan Option 2 record.",
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Lesson plan not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lesson Plan not found"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "No valid fields provided for update",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "No valid fields provided for update"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "The given data was invalid."
+                                        },
+                                        "errors": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/billing/school-bills/{schid}": {
             "get": {
                 "tags": [
