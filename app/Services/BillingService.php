@@ -16,6 +16,25 @@ class BillingService
      * Count total active learners for a school.
      * Uses the same logic as getSchoolHighlights().
      */
+    // public function countBillableStudents(
+    //     string $schoolId,
+    //     string $academicSession,
+    //     string $term
+    // ): int {
+
+    //     return DB::table('old_student')
+    //         ->join(
+    //             'student_basic_data',
+    //             'old_student.sid',
+    //             '=',
+    //             'student_basic_data.user_id'
+    //         )
+    //         ->where('old_student.schid', $schoolId)
+    //         ->where('old_student.status', 'active')
+    //         ->distinct('old_student.sid')
+    //         ->count();
+    // }
+
     public function countBillableStudents(
         string $schoolId,
         string $academicSession,
@@ -31,8 +50,9 @@ class BillingService
             )
             ->where('old_student.schid', $schoolId)
             ->where('old_student.status', 'active')
-            ->distinct('old_student.sid')
-            ->count();
+            ->whereNull('old_student.exit_student')
+            ->distinct()
+            ->count('old_student.sid');
     }
 
     /**
