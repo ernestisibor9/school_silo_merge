@@ -37043,17 +37043,17 @@ public function registerSchool(Request $request)
                 // If the same arm already exists and is active,
                 // retain the original duplicate-promotion response.
 
-                if (
-                    $existingPlacement->status === 'active' &&
-                    (string) $existingPlacement->clsa === (string) $request->clsa
-                ) {
-                    DB::rollBack();
+                // if (
+                //     $existingPlacement->status === 'active' &&
+                //     (string) $existingPlacement->clsa === (string) $request->clsa
+                // ) {
+                //     DB::rollBack();
 
-                    return response()->json([
-                        'status' => false,
-                        'message' => 'This student has already been promoted for the selected session, term and class.',
-                    ], 409);
-                }
+                //     return response()->json([
+                //         'status' => false,
+                //         'message' => 'This student has already been promoted for the selected session, term and class.',
+                //     ], 409);
+                // }
 
                 // Existing record has a different arm or NULL arm.
                 // Update the existing record instead of inserting another one.
