@@ -37885,124 +37885,254 @@ public function registerSchool(Request $request)
      *     )
      * )
      */
-    public function exitStudent(Request $request, $schid, $stid)
-    {
-        $request->validate([
-            'reason_for_exit' => 'required|string|max:555',
+    // public function exitStudent(Request $request, $schid, $stid)
+    // {
+    //     $request->validate([
+    //         'reason_for_exit' => 'required|string|max:555',
+    //     ]);
+
+    //     $student = student::where('schid', $schid)->where('sid', $stid)->first();
+
+    //     if (! $student) {
+    //         return response()->json([
+    //             'status' => false,
+    //             'message' => 'Student not found.',
+    //         ], 404);
+    //     }
+
+    //     if (alumni::where('stid', $stid)->where('schid', $schid)->exists()) {
+    //         return response()->json([
+    //             'status' => false,
+    //             'message' => 'Student has already been moved to alumni.',
+    //         ], 400);
+    //     }
+
+    //     // Retrieve term_of_entry from school table
+    //     $school = school::where('sid', $schid)->first();
+    //     $termOfEntry = null;
+
+    //     if ($school) {
+    //         $termOfEntry = trm::where('no', $school->ctrm)->value('name'); // Get term name
+    //     }
+
+    //     // Generate the `suid`
+    //     $ssn = $student->year;
+    //     $term = $student->term;
+    //     $count = $student->count;
+    //     $suid = $student->sch3.'/'.$ssn.'/'.$term.'/'.strval($count);
+
+    //     // Fetch class details
+    //     $oldStudent = old_student::where('schid', $schid)->where('sid', $stid)->first();
+    //     $exitClassId = $oldStudent ? $oldStudent->clsm : null;
+    //     $exitClassArmId = $oldStudent ? $oldStudent->clsa : null;
+
+    //     $classDetails = sch_cls::where('cls_id', $exitClassId)
+    //         ->where('schid', $schid)
+    //         ->first();
+
+    //     $exitClass = $classDetails ? $classDetails->cls_id : null;
+    //     $exitClassArm = $classDetails ? $classDetails->name : null;
+
+    //     $className = cls::where('id', $exitClass)->value('name');
+
+    //     // Fetch session and term names
+    //     $sessionOfEntry = sesn::where('year', $student->year)->value('name'); // Get session name
+    //     $sessionOfExit = sesn::where('year', now()->year)->value('name'); // Get current session name
+    //     $termOfExit = trm::where('no', $student->term)->value('name'); // Same term as entry
+
+    //     DB::beginTransaction();
+
+    //     try {
+    //         $student->update([
+    //             'status' => 'inactive',
+    //             'exit_status' => 'exited',
+    //         ]);
+
+    //         if (DB::table('old_student')
+    //             ->where('schid', $schid)
+    //             ->where('sid', $stid)
+    //             ->exists()
+    //         ) {
+
+    //             DB::table('old_student')
+    //                 ->where('schid', $schid)
+    //                 ->where('sid', $stid)
+    //                 ->update([
+    //                     'status' => 'inactive',
+    //                     'exit_student' => 1,
+    //                 ]);
+    //         }
+
+    //         $student->refresh();
+
+    //         if ($student->status === 'inactive') {
+    //             alumni::create([
+    //                 'stid' => $student->sid,
+    //                 'schid' => $student->schid,
+    //                 'suid' => $suid,
+    //                 'lname' => $student->lname,
+    //                 'fname' => $student->fname,
+    //                 'mname' => $student->mname,
+    //                 'sch3' => $student->sch3,
+    //                 'count' => strval($count),
+    //                 'session_of_entry' => $sessionOfEntry, // Actual session name
+    //                 'term_of_entry' => $termOfEntry, // Fetched from school table
+    //                 'date_of_entry' => $student->created_at->toDateString(),
+    //                 'session_of_exit' => $sessionOfExit, // Actual session name
+    //                 'term_of_exit' => $termOfExit, // Actual term name
+    //                 'date_of_exit' => now()->toDateString(),
+    //                 'reason_for_exit' => $request->input('reason_for_exit'),
+    //                 'exit_class' => $className,
+    //                 'exit_class_arm' => $exitClassArm,
+    //             ]);
+    //         }
+
+    //         DB::commit();
+
+    //         return response()->json([
+    //             'status' => true,
+    //             'message' => 'Student has been exited successfully and moved to alumni.',
+    //         ], 200);
+    //     } catch (\Exception $e) {
+    //         DB::rollBack();
+
+    //         return response()->json([
+    //             'status' => false,
+    //             'message' => 'Failed to exit student. Please try again.',
+    //             'error' => $e->getMessage(),
+    //         ], 500);
+    //     }
+    // }
+
+
+public function exitStudent(Request $request, $schid, $stid)
+{
+    $request->validate([
+        'reason_for_exit' => 'required|string|max:555',
+    ]);
+
+    $student = student::where('schid', $schid)->where('sid', $stid)->first();
+
+    if (! $student) {
+        return response()->json([
+            'status' => false,
+            'message' => 'Student not found.',
+        ], 404);
+    }
+
+    if (alumni::where('stid', $stid)->where('schid', $schid)->exists()) {
+        return response()->json([
+            'status' => false,
+            'message' => 'Student has already been moved to alumni.',
+        ], 400);
+    }
+
+    // Retrieve term_of_entry from school table
+    $school = school::where('sid', $schid)->first();
+    $termOfEntry = null;
+
+    if ($school) {
+        $termOfEntry = trm::where('no', $school->ctrm)->value('name');
+    }
+
+    // Generate the suid
+    $ssn = $student->year;
+    $term = $student->term;
+    $count = $student->count;
+    $suid = $student->sch3.'/'.$ssn.'/'.$term.'/'.strval($count);
+
+    // Fetch the student's latest academic record
+    // This ensures the actual class at exit is retrieved
+    $oldStudent = old_student::where('schid', $schid)
+        ->where('sid', $stid)
+        ->orderByDesc('ssn')
+        ->orderByDesc('trm')
+        ->orderByDesc('updated_at')
+        ->first();
+
+    $exitClassId = $oldStudent ? $oldStudent->clsm : null;
+    $exitClassArmId = $oldStudent ? $oldStudent->clsa : null;
+
+    // Fetch class details
+    $classDetails = sch_cls::where('cls_id', $exitClassId)
+        ->where('schid', $schid)
+        ->first();
+
+    $exitClass = $classDetails ? $classDetails->cls_id : null;
+    $exitClassArm = $classDetails ? $classDetails->name : null;
+
+    $className = cls::where('id', $exitClass)->value('name');
+
+    // Fetch session and term names
+    $sessionOfEntry = sesn::where('year', $student->year)->value('name');
+    $sessionOfExit = sesn::where('year', now()->year)->value('name');
+    $termOfExit = trm::where('no', $student->term)->value('name');
+
+    DB::beginTransaction();
+
+    try {
+        $student->update([
+            'status' => 'inactive',
+            'exit_status' => 'exited',
         ]);
 
-        $student = student::where('schid', $schid)->where('sid', $stid)->first();
-
-        if (! $student) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Student not found.',
-            ], 404);
-        }
-
-        if (alumni::where('stid', $stid)->where('schid', $schid)->exists()) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Student has already been moved to alumni.',
-            ], 400);
-        }
-
-        // Retrieve term_of_entry from school table
-        $school = school::where('sid', $schid)->first();
-        $termOfEntry = null;
-
-        if ($school) {
-            $termOfEntry = trm::where('no', $school->ctrm)->value('name'); // Get term name
-        }
-
-        // Generate the `suid`
-        $ssn = $student->year;
-        $term = $student->term;
-        $count = $student->count;
-        $suid = $student->sch3.'/'.$ssn.'/'.$term.'/'.strval($count);
-
-        // Fetch class details
-        $oldStudent = old_student::where('schid', $schid)->where('sid', $stid)->first();
-        $exitClassId = $oldStudent ? $oldStudent->clsm : null;
-        $exitClassArmId = $oldStudent ? $oldStudent->clsa : null;
-
-        $classDetails = sch_cls::where('cls_id', $exitClassId)
+        if (DB::table('old_student')
             ->where('schid', $schid)
-            ->first();
+            ->where('sid', $stid)
+            ->exists()
+        ) {
 
-        $exitClass = $classDetails ? $classDetails->cls_id : null;
-        $exitClassArm = $classDetails ? $classDetails->name : null;
-
-        $className = cls::where('id', $exitClass)->value('name');
-
-        // Fetch session and term names
-        $sessionOfEntry = sesn::where('year', $student->year)->value('name'); // Get session name
-        $sessionOfExit = sesn::where('year', now()->year)->value('name'); // Get current session name
-        $termOfExit = trm::where('no', $student->term)->value('name'); // Same term as entry
-
-        DB::beginTransaction();
-
-        try {
-            $student->update([
-                'status' => 'inactive',
-                'exit_status' => 'exited',
-            ]);
-
-            if (DB::table('old_student')
+            DB::table('old_student')
                 ->where('schid', $schid)
                 ->where('sid', $stid)
-                ->exists()
-            ) {
-
-                DB::table('old_student')
-                    ->where('schid', $schid)
-                    ->where('sid', $stid)
-                    ->update([
-                        'status' => 'inactive',
-                        'exit_student' => 1,
-                    ]);
-            }
-
-            $student->refresh();
-
-            if ($student->status === 'inactive') {
-                alumni::create([
-                    'stid' => $student->sid,
-                    'schid' => $student->schid,
-                    'suid' => $suid,
-                    'lname' => $student->lname,
-                    'fname' => $student->fname,
-                    'mname' => $student->mname,
-                    'sch3' => $student->sch3,
-                    'count' => strval($count),
-                    'session_of_entry' => $sessionOfEntry, // Actual session name
-                    'term_of_entry' => $termOfEntry, // Fetched from school table
-                    'date_of_entry' => $student->created_at->toDateString(),
-                    'session_of_exit' => $sessionOfExit, // Actual session name
-                    'term_of_exit' => $termOfExit, // Actual term name
-                    'date_of_exit' => now()->toDateString(),
-                    'reason_for_exit' => $request->input('reason_for_exit'),
-                    'exit_class' => $className,
-                    'exit_class_arm' => $exitClassArm,
+                ->update([
+                    'status' => 'inactive',
+                    'exit_student' => 1,
                 ]);
-            }
-
-            DB::commit();
-
-            return response()->json([
-                'status' => true,
-                'message' => 'Student has been exited successfully and moved to alumni.',
-            ], 200);
-        } catch (\Exception $e) {
-            DB::rollBack();
-
-            return response()->json([
-                'status' => false,
-                'message' => 'Failed to exit student. Please try again.',
-                'error' => $e->getMessage(),
-            ], 500);
         }
+
+        $student->refresh();
+
+        if ($student->status === 'inactive') {
+            alumni::create([
+                'stid' => $student->sid,
+                'schid' => $student->schid,
+                'suid' => $suid,
+                'lname' => $student->lname,
+                'fname' => $student->fname,
+                'mname' => $student->mname,
+                'sch3' => $student->sch3,
+                'count' => strval($count),
+                'session_of_entry' => $sessionOfEntry,
+                'term_of_entry' => $termOfEntry,
+                'date_of_entry' => $student->created_at->toDateString(),
+                'session_of_exit' => $sessionOfExit,
+                'term_of_exit' => $termOfExit,
+                'date_of_exit' => now()->toDateString(),
+                'reason_for_exit' => $request->input('reason_for_exit'),
+                'exit_class' => $className,
+                'exit_class_arm' => $exitClassArm,
+            ]);
+        }
+
+        DB::commit();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Student has been exited successfully and moved to alumni.',
+        ], 200);
+
+    } catch (\Exception $e) {
+        DB::rollBack();
+
+        return response()->json([
+            'status' => false,
+            'message' => 'Failed to exit student. Please try again.',
+            'error' => $e->getMessage(),
+        ], 500);
     }
+}
+
 
     /**
      * @OA\Post(
