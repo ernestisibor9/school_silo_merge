@@ -11232,14 +11232,14 @@ public function registerSchool(Request $request)
         $maleQuery = old_student::join('student_basic_data', 'old_student.sid', '=', 'student_basic_data.user_id')
             ->where('old_student.schid', $schid)
             ->where('old_student.ssn', $ssn)
-            // ->where('old_student.status', 'active')
+             ->where('old_student.status', 'active')
             ->where('student_basic_data.sex', 'M');
 
         // Base query for female students
         $femaleQuery = old_student::join('student_basic_data', 'old_student.sid', '=', 'student_basic_data.user_id')
             ->where('old_student.schid', $schid)
             ->where('old_student.ssn', $ssn)
-            // ->where('old_student.status', 'active')
+             ->where('old_student.status', 'active')
             ->where('student_basic_data.sex', 'F');
 
         // Apply optional filters only if they are not "-1"
