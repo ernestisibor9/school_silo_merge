@@ -24629,13 +24629,13 @@
                 ]
             }
         },
-        "/api/exitStudent/{schid}/{stid}": {
+        "/api/exitStudent/{schid}/{stid}/{clsm}/{clsa}": {
             "post": {
                 "tags": [
                     "Api"
                 ],
                 "summary": "Exit a student and move them to alumni",
-                "description": "Marks a student as inactive and moves them to the alumni database if they are not already present.",
+                "description": "Marks a student as inactive and moves them to the alumni database if they are not already present. The class (clsm) and class arm (clsa) are supplied through the endpoint path.",
                 "operationId": "exitStudent",
                 "parameters": [
                     {
@@ -24644,7 +24644,8 @@
                         "description": "The school ID",
                         "required": true,
                         "schema": {
-                            "type": "integer"
+                            "type": "integer",
+                            "example": 12
                         }
                     },
                     {
@@ -24653,7 +24654,28 @@
                         "description": "The student ID",
                         "required": true,
                         "schema": {
-                            "type": "integer"
+                            "type": "integer",
+                            "example": 100
+                        }
+                    },
+                    {
+                        "name": "clsm",
+                        "in": "path",
+                        "description": "The student's class ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 11
+                        }
+                    },
+                    {
+                        "name": "clsa",
+                        "in": "path",
+                        "description": "The student's class arm ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
                         }
                     }
                 ],

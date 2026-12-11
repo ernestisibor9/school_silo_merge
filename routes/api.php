@@ -299,7 +299,7 @@ Route::group([
     Route::post('setApplicationAcct', [ApiController::class, 'setApplicationAcct']);
     Route::post('setChangePassword', [ApiController::class, 'setChangePassword']);
     Route::post('setChangePasswordAdmin', [ApiController::class, 'setChangePasswordAdmin']);
-    Route::post('exitStudent/{schid}/{stid}', [ApiController::class, 'exitStudent']);
+    Route::post('exitStudent/{schid}/{stid}/{clsm}/{clsa}', [ApiController::class, 'exitStudent']);
     Route::post('exitStaff/{schid}/{stid}', [ApiController::class, 'exitStaff']);
     Route::post('restoreStudent/{schid}/{stid}', [ApiController::class, 'restoreStudent']);
     Route::post('restoreStaff/{schid}/{stid}', [ApiController::class, 'restoreStaff']);

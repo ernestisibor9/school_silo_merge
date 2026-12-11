@@ -38022,77 +38022,89 @@ public function getStudent()
         ]);
     }
 
-    /**
-     * @OA\Post(
-     *     path="/api/exitStudent/{schid}/{stid}",
-     *     summary="Exit a student and move them to alumni",
-     *     description="Marks a student as inactive and moves them to the alumni database if they are not already present.",
-     *     operationId="exitStudent",
-     *     tags={"Api"},
-     *     security={{"bearerAuth": {}}},
-     *
-     *     @OA\Parameter(
-     *         name="schid",
-     *         in="path",
-     *         required=true,
-     *         description="The school ID",
-     *
-     *         @OA\Schema(type="integer")
-     *     ),
-     *
-     *     @OA\Parameter(
-     *         name="stid",
-     *         in="path",
-     *         required=true,
-     *         description="The student ID",
-     *
-     *         @OA\Schema(type="integer")
-     *     ),
-     *
-     *     @OA\RequestBody(
-     *         required=true,
-     *
-     *         @OA\JsonContent(
-     *             required={"reason_for_exit"},
-     *
-     *             @OA\Property(property="reason_for_exit", type="string", example="Graduated")
-     *         )
-     *     ),
-     *
-     *     @OA\Response(
-     *         response=200,
-     *         description="Student successfully exited and moved to alumni",
-     *
-     *         @OA\JsonContent(
-     *
-     *             @OA\Property(property="status", type="boolean", example=true),
-     *             @OA\Property(property="message", type="string", example="Student has been exited successfully and moved to alumni.")
-     *         )
-     *     ),
-     *
-     *     @OA\Response(
-     *         response=400,
-     *         description="Student has already been moved to alumni",
-     *
-     *         @OA\JsonContent(
-     *
-     *             @OA\Property(property="status", type="boolean", example=false),
-     *             @OA\Property(property="message", type="string", example="Student has already been moved to alumni.")
-     *         )
-     *     ),
-     *
-     *     @OA\Response(
-     *         response=404,
-     *         description="Student not found",
-     *
-     *         @OA\JsonContent(
-     *
-     *             @OA\Property(property="status", type="boolean", example=false),
-     *             @OA\Property(property="message", type="string", example="Student not found.")
-     *         )
-     *     )
-     * )
-     */
+ 
+/**
+ * @OA\Post(
+ *     path="/api/exitStudent/{schid}/{stid}/{clsm}/{clsa}",
+ *     summary="Exit a student and move them to alumni",
+ *     description="Marks a student as inactive and moves them to the alumni database if they are not already present. The class (clsm) and class arm (clsa) are supplied through the endpoint path.",
+ *     operationId="exitStudent",
+ *     tags={"Api"},
+ *     security={{"bearerAuth": {}}},
+ *
+ *     @OA\Parameter(
+ *         name="schid",
+ *         in="path",
+ *         required=true,
+ *         description="The school ID",
+ *         @OA\Schema(type="integer", example=12)
+ *     ),
+ *
+ *     @OA\Parameter(
+ *         name="stid",
+ *         in="path",
+ *         required=true,
+ *         description="The student ID",
+ *         @OA\Schema(type="integer", example=100)
+ *     ),
+ *
+ *     @OA\Parameter(
+ *         name="clsm",
+ *         in="path",
+ *         required=true,
+ *         description="The student's class ID",
+ *         @OA\Schema(type="integer", example=11)
+ *     ),
+ *
+ *     @OA\Parameter(
+ *         name="clsa",
+ *         in="path",
+ *         required=true,
+ *         description="The student's class arm ID",
+ *         @OA\Schema(type="integer", example=1)
+ *     ),
+ *
+ *     @OA\RequestBody(
+ *         required=true,
+ *         @OA\JsonContent(
+ *             required={"reason_for_exit"},
+ *             @OA\Property(
+ *                 property="reason_for_exit",
+ *                 type="string",
+ *                 example="Graduated"
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="Student successfully exited and moved to alumni",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="status", type="boolean", example=true),
+ *             @OA\Property(property="message", type="string", example="Student has been exited successfully and moved to alumni.")
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=400,
+ *         description="Student has already been moved to alumni",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="status", type="boolean", example=false),
+ *             @OA\Property(property="message", type="string", example="Student has already been moved to alumni.")
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=404,
+ *         description="Student not found",
+ *         @OA\JsonContent(
+ *             @OA\Property(property="status", type="boolean", example=false),
+ *             @OA\Property(property="message", type="string", example="Student not found.")
+ *         )
+ *     )
+ * )
+ */
+
     // public function exitStudent(Request $request, $schid, $stid)
     // {
     //     $request->validate([
@@ -38213,7 +38225,139 @@ public function getStudent()
     // }
 
 
-public function exitStudent(Request $request, $schid, $stid)
+// public function exitStudent(Request $request, $schid, $stid)
+// {
+//     $request->validate([
+//         'reason_for_exit' => 'required|string|max:555',
+//     ]);
+
+//     $student = student::where('schid', $schid)->where('sid', $stid)->first();
+
+//     if (! $student) {
+//         return response()->json([
+//             'status' => false,
+//             'message' => 'Student not found.',
+//         ], 404);
+//     }
+
+//     if (alumni::where('stid', $stid)->where('schid', $schid)->exists()) {
+//         return response()->json([
+//             'status' => false,
+//             'message' => 'Student has already been moved to alumni.',
+//         ], 400);
+//     }
+
+//     // Retrieve term_of_entry from school table
+//     $school = school::where('sid', $schid)->first();
+//     $termOfEntry = null;
+
+//     if ($school) {
+//         $termOfEntry = trm::where('no', $school->ctrm)->value('name');
+//     }
+
+//     // Generate the suid
+//     $ssn = $student->year;
+//     $term = $student->term;
+//     $count = $student->count;
+//     $suid = $student->sch3.'/'.$ssn.'/'.$term.'/'.strval($count);
+
+//     // Fetch the student's latest academic record
+//     // This ensures the actual class at exit is retrieved
+//     $oldStudent = old_student::where('schid', $schid)
+//         ->where('sid', $stid)
+//         ->orderByDesc('ssn')
+//         ->orderByDesc('trm')
+//         ->orderByDesc('updated_at')
+//         ->first();
+
+//     $exitClassId = $oldStudent ? $oldStudent->clsm : null;
+//     $exitClassArmId = $oldStudent ? $oldStudent->clsa : null;
+
+//     // Fetch class details
+//     $classDetails = sch_cls::where('cls_id', $exitClassId)
+//         ->where('schid', $schid)
+//         ->first();
+
+//     $exitClass = $classDetails ? $classDetails->cls_id : null;
+//     $exitClassArm = $classDetails ? $classDetails->name : null;
+
+//     $className = cls::where('id', $exitClass)->value('name');
+
+//     // Fetch session and term names
+//     $sessionOfEntry = sesn::where('year', $student->year)->value('name');
+//     $sessionOfExit = sesn::where('year', now()->year)->value('name');
+//     $termOfExit = trm::where('no', $student->term)->value('name');
+
+//     DB::beginTransaction();
+
+//     try {
+//         $student->update([
+//             'status' => 'inactive',
+//             'exit_status' => 'exited',
+//         ]);
+
+//         if (DB::table('old_student')
+//             ->where('schid', $schid)
+//             ->where('sid', $stid)
+//             ->exists()
+//         ) {
+
+//             DB::table('old_student')
+//                 ->where('schid', $schid)
+//                 ->where('sid', $stid)
+//                 ->update([
+//                     'status' => 'inactive',
+//                     'exit_student' => 1,
+//                 ]);
+//         }
+
+//         $student->refresh();
+
+//         if ($student->status === 'inactive') {
+//             alumni::create([
+//                 'stid' => $student->sid,
+//                 'schid' => $student->schid,
+//                 'suid' => $suid,
+//                 'lname' => $student->lname,
+//                 'fname' => $student->fname,
+//                 'mname' => $student->mname,
+//                 'sch3' => $student->sch3,
+//                 'count' => strval($count),
+//                 'session_of_entry' => $sessionOfEntry,
+//                 'term_of_entry' => $termOfEntry,
+//                 // 'date_of_entry' => $student->created_at->toDateString(),
+//                 'date_of_entry' => $student->created_at
+//                 ? $student->created_at->toDateString()
+//                 : now()->toDateString(),
+//                 'session_of_exit' => $sessionOfExit,
+//                 'term_of_exit' => $termOfExit,
+//                 'date_of_exit' => now()->toDateString(),
+//                 'reason_for_exit' => $request->input('reason_for_exit'),
+//                 'exit_class' => $className,
+//                 'exit_class_arm' => $exitClassArm,
+//             ]);
+//         }
+
+//         DB::commit();
+
+//         return response()->json([
+//             'status' => true,
+//             'message' => 'Student has been exited successfully and moved to alumni.',
+//         ], 200);
+
+//     } catch (\Exception $e) {
+//         DB::rollBack();
+
+//         return response()->json([
+//             'status' => false,
+//             'message' => 'Failed to exit student. Please try again.',
+//             'error' => $e->getMessage(),
+//         ], 500);
+//     }
+// }
+
+
+public function exitStudent(Request $request, $schid, $stid, $clsm, $clsa)
 {
     $request->validate([
         'reason_for_exit' => 'required|string|max:555',
@@ -38250,7 +38394,7 @@ public function exitStudent(Request $request, $schid, $stid)
     $suid = $student->sch3.'/'.$ssn.'/'.$term.'/'.strval($count);
 
     // Fetch the student's latest academic record
-    // This ensures the actual class at exit is retrieved
+    // Keep the existing query, but use clsm and clsa from the endpoint.
     $oldStudent = old_student::where('schid', $schid)
         ->where('sid', $stid)
         ->orderByDesc('ssn')
@@ -38258,8 +38402,9 @@ public function exitStudent(Request $request, $schid, $stid)
         ->orderByDesc('updated_at')
         ->first();
 
-    $exitClassId = $oldStudent ? $oldStudent->clsm : null;
-    $exitClassArmId = $oldStudent ? $oldStudent->clsa : null;
+    // Get class and class arm from the URL parameters
+    $exitClassId = $clsm;
+    $exitClassArmId = $clsa;
 
     // Fetch class details
     $classDetails = sch_cls::where('cls_id', $exitClassId)
@@ -38315,8 +38460,8 @@ public function exitStudent(Request $request, $schid, $stid)
                 'term_of_entry' => $termOfEntry,
                 // 'date_of_entry' => $student->created_at->toDateString(),
                 'date_of_entry' => $student->created_at
-                ? $student->created_at->toDateString()
-                : now()->toDateString(),
+                    ? $student->created_at->toDateString()
+                    : now()->toDateString(),
                 'session_of_exit' => $sessionOfExit,
                 'term_of_exit' => $termOfExit,
                 'date_of_exit' => now()->toDateString(),
@@ -38343,6 +38488,7 @@ public function exitStudent(Request $request, $schid, $stid)
         ], 500);
     }
 }
+
 
 
     /**
