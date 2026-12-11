@@ -4003,40 +4003,124 @@ public function registerSchool(Request $request)
      *     ),
      * )
      */
+    // public function studentLoginByID(Request $request)
+    // {
+    //     //Data validation
+    //     $request->validate([
+    //         'stid' => 'required',
+    //         'schid' => 'required',
+    //         'password' => 'required',
+    //     ]);
+    //     $typ = 'z';
+    //     $std = [];
+    //     $compo = explode('/', $request->stid);
+    //     if (count($compo) == 4) {
+    //         $sch3 = $compo[0];
+    //         $year = $compo[1];
+    //         $term = $compo[2];
+    //         $count = $compo[3];
+    //         $std = student::where('schid', $request->schid)->where('year', $year)->where('term', $term)
+    //             ->where('count', $count)->first();
+    //     } else {
+    //         $std = student::where('cuid', $request->stid)->first();
+    //     }
+    //     if ($std) {
+    //         $usr = User::where('typ', $typ)->where('id', $std->sid)->first();
+    //         $token = JWTAuth::attempt([
+    //             'email' => $usr->email,
+    //             'password' => $request->password,
+    //         ]);
+    //         if (! empty($token)) {
+    //             return response()->json([
+    //                 'status' => true,
+    //                 'message' => 'Login successful',
+    //                 'token' => $token,
+    //                 'pld' => $usr,
+    //             ]);
+    //         }
+    //     }
+
+    //     // Respond
+    //     return response()->json([
+    //         'status' => false,
+    //         'message' => 'Invalid login details',
+    //     ], 400);
+    // }
+
+
     public function studentLoginByID(Request $request)
     {
-        //Data validation
+        // Data validation
         $request->validate([
             'stid' => 'required',
             'schid' => 'required',
             'password' => 'required',
         ]);
+
         $typ = 'z';
         $std = [];
+
         $compo = explode('/', $request->stid);
+
         if (count($compo) == 4) {
+
             $sch3 = $compo[0];
             $year = $compo[1];
             $term = $compo[2];
             $count = $compo[3];
-            $std = student::where('schid', $request->schid)->where('year', $year)->where('term', $term)
-                ->where('count', $count)->first();
+
+            $std = student::where('schid', $request->schid)
+                ->where('year', $year)
+                ->where('term', $term)
+                ->where('count', $count)
+                ->first();
+
         } else {
+
             $std = student::where('cuid', $request->stid)->first();
         }
+
+        // ---------------------------------------------------------
+        // FALLBACK: Check old_student SUID if existing lookup fails
+        // ---------------------------------------------------------
+
+        if (! $std) {
+
+            $oldStd = old_student::where('suid', $request->stid)
+                ->where('schid', $request->schid)
+                ->where('status', 'active')
+                ->first();
+
+            if ($oldStd) {
+
+                $std = student::where('sid', $oldStd->sid)
+                    ->where('schid', $request->schid)
+                    ->first();
+            }
+        }
+
         if ($std) {
-            $usr = User::where('typ', $typ)->where('id', $std->sid)->first();
-            $token = JWTAuth::attempt([
-                'email' => $usr->email,
-                'password' => $request->password,
-            ]);
-            if (! empty($token)) {
-                return response()->json([
-                    'status' => true,
-                    'message' => 'Login successful',
-                    'token' => $token,
-                    'pld' => $usr,
+
+            $usr = User::where('typ', $typ)
+                ->where('id', $std->sid)
+                ->first();
+
+            if ($usr && $usr->email) {
+
+                $token = JWTAuth::attempt([
+                    'email' => $usr->email,
+                    'password' => $request->password,
                 ]);
+
+                if (! empty($token)) {
+
+                    return response()->json([
+                        'status' => true,
+                        'message' => 'Login successful',
+                        'token' => $token,
+                        'pld' => $usr,
+                    ]);
+                }
             }
         }
 
@@ -4046,6 +4130,7 @@ public function registerSchool(Request $request)
             'message' => 'Invalid login details',
         ], 400);
     }
+
 
     /**
      * @OA\Post(
