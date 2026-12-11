@@ -38228,7 +38228,10 @@ public function exitStudent(Request $request, $schid, $stid)
                 'count' => strval($count),
                 'session_of_entry' => $sessionOfEntry,
                 'term_of_entry' => $termOfEntry,
-                'date_of_entry' => $student->created_at->toDateString(),
+                // 'date_of_entry' => $student->created_at->toDateString(),
+                'date_of_entry' => $student->created_at
+                ? $student->created_at->toDateString()
+                : now()->toDateString(),
                 'session_of_exit' => $sessionOfExit,
                 'term_of_exit' => $termOfExit,
                 'date_of_exit' => now()->toDateString(),
