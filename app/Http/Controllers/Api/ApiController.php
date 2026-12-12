@@ -38022,7 +38022,7 @@ public function getStudent()
         ]);
     }
 
- 
+
 /**
  * @OA\Post(
  *     path="/api/exitStudent/{schid}/{stid}/{clsm}/{clsa}",
@@ -38357,6 +38357,7 @@ public function getStudent()
 // }
 
 
+
 public function exitStudent(Request $request, $schid, $stid, $clsm, $clsa)
 {
     $request->validate([
@@ -38394,7 +38395,6 @@ public function exitStudent(Request $request, $schid, $stid, $clsm, $clsa)
     $suid = $student->sch3.'/'.$ssn.'/'.$term.'/'.strval($count);
 
     // Fetch the student's latest academic record
-    // Keep the existing query, but use clsm and clsa from the endpoint.
     $oldStudent = old_student::where('schid', $schid)
         ->where('sid', $stid)
         ->orderByDesc('ssn')
@@ -38406,8 +38406,10 @@ public function exitStudent(Request $request, $schid, $stid, $clsm, $clsa)
     $exitClassId = $clsm;
     $exitClassArmId = $clsa;
 
-    // Fetch class details
-    $classDetails = sch_cls::where('cls_id', $exitClassId)
+    // Fetch the exact class arm using its ID,
+    // class ID and school ID
+    $classDetails = sch_cls::where('id', $exitClassArmId)
+        ->where('cls_id', $exitClassId)
         ->where('schid', $schid)
         ->first();
 
@@ -38488,6 +38490,7 @@ public function exitStudent(Request $request, $schid, $stid, $clsm, $clsa)
         ], 500);
     }
 }
+
 
 
 
