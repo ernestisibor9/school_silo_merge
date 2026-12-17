@@ -9475,7 +9475,12 @@ public function registerSchool(Request $request)
             ->distinct('student.sid') // one record per student
             ->get();
 
-        $totalStd = count($members);
+        // $totalStd = count($members);
+        // $cstds = [];
+        // $relevantSubjects = [];
+        // $clsSbj = [];
+
+        $totalStd = 0;
         $cstds = [];
         $relevantSubjects = [];
         $clsSbj = [];
@@ -9486,6 +9491,29 @@ public function registerSchool(Request $request)
             ->where('class_subj.clsid', $clsid)
             ->pluck('sbj')
             ->unique(); // prevent duplicates
+
+
+        // Count only students who have at least one positive score
+        // in their registered subjects for this class.
+
+        $eligibleStudentIds = std_score::join('student_subj', function ($join) {
+                $join->on('student_subj.stid', '=', 'std_score.stid')
+                    ->on('student_subj.sbj', '=', 'std_score.sbj');
+            })
+            ->where('std_score.schid', $schid)
+            ->where('std_score.ssn', $ssn)
+            ->where('std_score.trm', $trm)
+            ->where('std_score.clsid', $clsid)
+            ->whereIn('std_score.stid', $members->pluck('sid'))
+            ->whereIn('std_score.sbj', $relevantClassSubjects)
+            ->whereNotNull('std_score.scr')
+            ->where('std_score.scr', '>', 0)
+            ->distinct()
+            ->pluck('std_score.stid');
+
+        // Actual class enrollment for result purposes.
+        $totalStd = $eligibleStudentIds->count();
+
 
         $nof = (int) (result_meta::where([
             ['schid', $schid],
@@ -11836,24 +11864,76 @@ public function getStudent()
     /**
      * Save or update student results
      */
-    private function saveStudentRes(Request $request)
-    {
-        $request->validate([
-            'uid' => 'required',
-            'stat' => 'required',
-            'com' => 'required',
-            'stid' => 'required',
-            'schid' => 'required',
-            'ssn' => 'required',
-            'trm' => 'required',
-            'clsm' => 'required',
-            'clsa' => 'required',
-            'pos' => 'numeric',
-            'avg' => 'numeric|min:0|max:100',
-            'cavg' => 'numeric|min:0|max:100',
-        ]);
+    // private function saveStudentRes(Request $request)
+    // {
+    //     $request->validate([
+    //         'uid' => 'required',
+    //         'stat' => 'required',
+    //         'com' => 'required',
+    //         'stid' => 'required',
+    //         'schid' => 'required',
+    //         'ssn' => 'required',
+    //         'trm' => 'required',
+    //         'clsm' => 'required',
+    //         'clsa' => 'required',
+    //         'pos' => 'numeric',
+    //         'avg' => 'numeric|min:0|max:100',
+    //         'cavg' => 'numeric|min:0|max:100',
+    //     ]);
 
-        // ✅ FIXED: Match using same fields used when fetching
+    //     // ✅ FIXED: Match using same fields used when fetching
+    //     student_res::updateOrCreate(
+    //         [
+    //             'stid' => $request->stid,
+    //             'schid' => $request->schid,
+    //             'ssn' => $request->ssn,
+    //             'trm' => $request->trm,
+    //             'clsm' => $request->clsm,
+    //             'clsa' => $request->clsa,
+    //         ],
+    //         [
+    //             'uid' => $request->uid, // still stored (optional)
+    //             'stat' => $request->stat,
+    //             'com' => $request->com,
+    //             'pos' => $request->pos,
+    //             'avg' => $request->avg,
+    //             'cavg' => $request->cavg,
+    //         ]
+    //     );
+
+    //     return response()->json([
+    //         'status' => true,
+    //         'message' => 'Info Updated',
+    //     ]);
+    // }
+
+
+/**
+ * Save or update student results
+ */
+private function saveStudentRes(Request $request)
+{
+    $request->validate([
+        'uid' => 'required',
+        'stat' => 'required',
+        'com' => 'required',
+        'stid' => 'required',
+        'schid' => 'required',
+        'ssn' => 'required',
+        'trm' => 'required',
+        'clsm' => 'required',
+        'clsa' => 'required',
+        'pos' => 'numeric',
+        'avg' => 'numeric|min:0|max:100',
+        'cavg' => 'numeric|min:0|max:100',
+    ]);
+
+    return \Illuminate\Support\Facades\DB::transaction(function () use ($request) {
+
+        // ==========================================
+        // 1. SAVE OR UPDATE THE STUDENT RESULT
+        // ==========================================
+
         student_res::updateOrCreate(
             [
                 'stid' => $request->stid,
@@ -11864,20 +11944,83 @@ public function getStudent()
                 'clsa' => $request->clsa,
             ],
             [
-                'uid' => $request->uid, // still stored (optional)
+                'uid' => $request->uid,
                 'stat' => $request->stat,
                 'com' => $request->com,
                 'pos' => $request->pos,
                 'avg' => $request->avg,
-                'cavg' => $request->cavg,
+                'cavg' => 0,
             ]
         );
+
+        // ==========================================
+        // 2. FIND STUDENTS WITH AT LEAST ONE
+        // POSITIVE SCORE IN ANY SUBJECT
+        // ==========================================
+
+        $eligibleStudentIds = std_score::where('schid', $request->schid)
+            ->where('ssn', $request->ssn)
+            ->where('trm', $request->trm)
+            ->where('clsid', $request->clsm)
+            ->whereNotNull('scr')
+            ->where('scr', '>', 0)
+            ->distinct()
+            ->pluck('stid');
+
+        // ==========================================
+        // 3. GET INDIVIDUAL AVERAGES OF ELIGIBLE
+        // STUDENTS IN THE SAME CLASS AND ARM
+        // ==========================================
+
+        $classResults = student_res::where('schid', $request->schid)
+            ->where('ssn', $request->ssn)
+            ->where('trm', $request->trm)
+            ->where('clsm', $request->clsm)
+            ->where('clsa', $request->clsa)
+            ->whereIn('stid', $eligibleStudentIds)
+            ->whereNotNull('avg')
+            ->pluck('avg')
+            ->map(fn ($avg) => (float) $avg)
+            ->toArray();
+
+        // ==========================================
+        // 4. CALCULATE THE CORRECT CLASS AVERAGE
+        // ==========================================
+
+        $cavg = 0;
+
+        if (count($classResults) > 0) {
+            $cavg = round(
+                array_sum($classResults) / count($classResults),
+                2
+            );
+        }
+
+        // ==========================================
+        // 5. UPDATE CLASS AVERAGE FOR ALL STUDENTS
+        // IN THE SAME CLASS AND CLASS ARM
+        // ==========================================
+
+        student_res::where('schid', $request->schid)
+            ->where('ssn', $request->ssn)
+            ->where('trm', $request->trm)
+            ->where('clsm', $request->clsm)
+            ->where('clsa', $request->clsa)
+            ->update([
+                'cavg' => $cavg,
+            ]);
+
+        // ==========================================
+        // 6. EXISTING RESPONSE STRUCTURE
+        // ==========================================
 
         return response()->json([
             'status' => true,
             'message' => 'Info Updated',
         ]);
-    }
+    });
+}
+
 
     /**
      * @OA\Post(
@@ -14593,17 +14736,50 @@ public function getStudent()
                 }
             }
 
-            $totalStd = student::join('old_student', 'student.sid', '=', 'old_student.sid')
+            // $totalStd = student::join('old_student', 'student.sid', '=', 'old_student.sid')
+            //     ->where('student.schid', $schid)
+            //     ->where('student.stat', '1')
+            //     // ->where('student.status', 'active')
+            //     ->where('old_student.ssn', $ssn)
+            //     ->where('old_student.trm', $trm)
+            //     ->where('old_student.clsm', $clsm)
+            //     // ->where('old_student.status', 'active')
+            //     ->where('old_student.clsa', $clsa)
+            //     ->distinct()
+            //     ->count('student.sid');
+
+                $eligibleStudentIds = student::join('old_student', 'student.sid', '=', 'old_student.sid')
+                ->join('std_score', 'std_score.stid', '=', 'student.sid')
+                ->join('student_subj', function ($join) {
+                    $join->on('student_subj.stid', '=', 'std_score.stid')
+                        ->on('student_subj.sbj', '=', 'std_score.sbj');
+                })
                 ->where('student.schid', $schid)
                 ->where('student.stat', '1')
-                // ->where('student.status', 'active')
                 ->where('old_student.ssn', $ssn)
                 ->where('old_student.trm', $trm)
                 ->where('old_student.clsm', $clsm)
-                // ->where('old_student.status', 'active')
                 ->where('old_student.clsa', $clsa)
+                ->where('std_score.schid', $schid)
+                ->where('std_score.ssn', $ssn)
+                ->where('std_score.trm', $trm)
+                ->where('std_score.clsid', $clsm)
+                ->whereIn('std_score.sbj', $relevantSubjects = class_subj::join(
+                    'staff_subj',
+                    'class_subj.subj_id',
+                    '=',
+                    'staff_subj.sbj'
+                )
+                    ->where('class_subj.schid', $schid)
+                    ->where('class_subj.clsid', $clsm)
+                    ->pluck('sbj')
+                    ->unique())
+                ->whereNotNull('std_score.scr')
+                ->where('std_score.scr', '>', 0)
                 ->distinct()
-                ->count('student.sid');
+                ->pluck('student.sid');
+
+            $totalStd = $eligibleStudentIds->count();
 
             $std = old_student::where('schid', $schid)
                 ->where('ssn', $ssn)
