@@ -12015,6 +12015,18 @@ private function saveStudentRes(Request $request)
             )
             : 0;
 
+        Log::info('CLASS AVERAGE DEBUG', [
+    'schid' => $schid,
+    'ssn' => $ssn,
+    'trm' => $trm,
+    'clsm' => $clsm,
+    'clsa' => $clsa,
+    'eligible_students' => $studentAverages->pluck('stid')->toArray(),
+    'student_averages' => $studentAverages->toArray(),
+    'eligible_count' => $totalEligibleStudents,
+    'class_average' => $classAverage,
+]);
+
         // 6. Save the current student's result.
         student_res::updateOrCreate(
             [
