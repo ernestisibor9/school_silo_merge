@@ -11908,9 +11908,6 @@ public function getStudent()
     // }
 
 
-/**
- * Save or update student results
- */
 
 /**
  * Save or update student results and calculate averages on the backend.
@@ -11968,7 +11965,8 @@ private function saveStudentRes(Request $request)
             ->distinct()
             ->pluck('student.sid');
 
-        // 3. Calculate each eligible student's individual average.
+        // 3. Calculate individual averages for eligible students.
+        // A student must have at least one positive score.
         $studentAverages = DB::table('std_score')
             ->where('std_score.schid', $schid)
             ->where('std_score.ssn', $ssn)
@@ -11992,7 +11990,7 @@ private function saveStudentRes(Request $request)
             })
             ->select('std_score.stid')
             ->selectRaw(
-                'SUM(std_score.scr) / COUNT(DISTINCT std_score.sbj) AS avg'
+                'SUM(std_score.scr) / COUNT(DISTINCT std_score.sbj) AS student_avg'
             )
             ->groupBy('std_score.stid')
             ->get();
@@ -12002,15 +12000,17 @@ private function saveStudentRes(Request $request)
             ->firstWhere('stid', $stid);
 
         $studentAvg = $currentStudentAverage
-            ? round((float) $currentStudentAverage->avg, 2)
+            ? round((float) $currentStudentAverage->student_avg, 2)
             : 0;
 
-        // 5. Calculate the class average from eligible students only.
-        $classAverage = $studentAverages->isNotEmpty()
+        // 5. Calculate class average using eligible students only.
+        $totalEligibleStudents = $studentAverages->count();
+
+        $totalStudentAverages = $studentAverages->sum('student_avg');
+
+        $classAverage = $totalEligibleStudents > 0
             ? round(
-                $studentAverages->avg(function ($student) {
-                    return (float) $student->avg;
-                }),
+                $totalStudentAverages / $totalEligibleStudents,
                 2
             )
             : 0;
@@ -12035,8 +12035,7 @@ private function saveStudentRes(Request $request)
             ]
         );
 
-        // 7. Update the class average for all result records
-        // belonging to this class arm.
+        // 7. Update class average for all students in this class arm.
         student_res::where('schid', $schid)
             ->where('ssn', $ssn)
             ->where('trm', $trm)
@@ -12052,6 +12051,7 @@ private function saveStudentRes(Request $request)
         ]);
     });
 }
+
 
 
 
@@ -14921,14 +14921,15 @@ private function saveStudentRes(Request $request)
             ])->exists();
 
             $rinfo = student_res::where('schid', $schid)
-                ->where('ssn', $ssn)
-                ->where('trm', $trm)
-                ->where('clsm', $clsm)
-                ->where('stid', $user_id)
-                ->when($userType && ! in_array($userType, ['a', 's']), function ($q) {
-                    $q->where('stat', 1);
-                })
-                ->first();
+            ->where('ssn', $ssn)
+            ->where('trm', $trm)
+            ->where('clsm', $clsm)
+            ->where('clsa', $clsa)
+            ->where('stid', $user_id)
+            ->when($userType && ! in_array($userType, ['a', 's']), function ($q) {
+                $q->where('stat', 1);
+            })
+            ->first();
 
             $res = $rinfo ? $rinfo->stat : '0';
 
